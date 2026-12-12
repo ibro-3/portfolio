@@ -472,9 +472,70 @@ a:hover > .frame img {
   overflow-wrap: break-word;
 }
 
+.card__desc-clip {
+  overflow: hidden;
+}
+
 .card__desc {
   color: var(--p-muted);
   overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+}
+
+.card--row {
+  flex-direction: row;
+  align-items: stretch;
+  contain-intrinsic-size: auto 180px;
+}
+
+.card--row .card__body {
+  padding: var(--s-4) var(--s-5);
+}
+
+.card--row .card__shot {
+  flex: 0 0 132px;
+  aspect-ratio: auto;
+  align-self: stretch;
+}
+
+@media (min-width: 641px) {
+  .card--row .card__shot {
+    flex-basis: 168px;
+    height: 96px;
+    align-self: center;
+    margin-left: var(--s-4);
+    border-radius: var(--radius);
+  }
+}
+
+.section-head--split {
+  max-width: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.section-head--split > div {
+  max-width: 640px;
+}
+
+.section-head--split .frame--phone {
+  flex: none;
+  width: 220px;
+}
+
+.section-head--split .frame--phone img {
+  height: 260px;
+}
+
+.index-note {
+  color: var(--p-muted);
+  margin: calc(var(--s-3) * -1) 0 var(--s-5);
 }
 
 .card__tags {
@@ -752,6 +813,10 @@ a:hover > .frame img {
 
   .feature-grid {
     grid-template-columns: 1fr;
+  }
+
+  .card__tags {
+    display: none;
   }
 
   .filters__search input {

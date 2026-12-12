@@ -4,6 +4,8 @@ import { formatNumber } from "../lib/format";
 import { useQueryParam } from "../lib/useQueryParam";
 import { ProjectCard } from "./ProjectCard";
 
+export const MAX_VISIBLE_PROJECTS = 10;
+
 function isCategory(value: string): value is Category {
   return CATEGORY_FILTERS.some((c) => c.id === value);
 }
@@ -19,10 +21,19 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     return map;
   }, [projects]);
 
-  const filtered = useMemo(
-    () => filterProjects(projects, { category, query }),
-    [projects, category, query],
+  const sorted = useMemo(
+    () => [...projects].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    [projects],
   );
+
+  const filtered = useMemo(
+    () => filterProjects(sorted, { category, query }),
+    [sorted, category, query],
+  );
+
+  const visible = filtered.slice(0, MAX_VISIBLE_PROJECTS);
+  const hiddenCount = filtered.length - visible.length;
+  const shotProject = projects.find((p) => p.screenshot);
 
   const clearFilters = () => {
     setCategoryParam("all");
@@ -32,9 +43,22 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <section className="section" id="projects" aria-labelledby="projects-h">
       <div className="wrap">
-        <div className="section-head">
-          <h2 id="projects-h">Projects</h2>
-          <p className="t-lead">Every public repository, synced from GitHub weekly.</p>
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="projects-h">Projects</h2>
+            <p className="t-lead">Every public repository, synced from GitHub weekly.</p>
+          </div>
+          {shotProject?.screenshot ? (
+            <figure className="frame frame--phone">
+              <img
+                src={shotProject.screenshot.src}
+                width={shotProject.screenshot.width}
+                height={shotProject.screenshot.height}
+                alt={shotProject.screenshot.alt}
+                loading="lazy"
+              />
+            </figure>
+          ) : null}
         </div>
 
         <div className="filters">
@@ -74,11 +98,20 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
           {formatNumber(filtered.length)} {filtered.length === 1 ? "project" : "projects"}
         </p>
 
-        {filtered.length > 0 ? (
+        {hiddenCount > 0 ? (
+          <p className="index-note">
+            Showing {formatNumber(visible.length)} of {formatNumber(filtered.length)}.{" "}
+            <a className="link" href="https://github.com/ibro-3" target="_blank" rel="noreferrer">
+              See all {formatNumber(filtered.length)} repositories on GitHub
+            </a>
+          </p>
+        ) : null}
+
+        {visible.length > 0 ? (
           <ul className="project-grid" role="list">
-            {filtered.map((project) => (
+            {visible.map((project) => (
               <li key={project.id}>
-                <ProjectCard project={project} />
+                <ProjectCard project={project} showScreenshot={project.id !== shotProject?.id} />
               </li>
             ))}
           </ul>

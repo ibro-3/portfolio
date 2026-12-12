@@ -33,6 +33,10 @@ describe("shipped CSS guards (Web Interface Guidelines)", () => {
     expect(css).not.toMatch(/\.btn--secondary/);
   });
 
+  it("clamps card descriptions so rows stay short", () => {
+    expect(css).toMatch(/\.card__desc\s*\{[^}]*-webkit-line-clamp:\s*2/);
+  });
+
   const media820 = (css.split("@media (max-width: 820px)")[1] ?? "").split("@media")[0];
   it("hands the header to the menu button at 820px", () => {
     expect(media820).toMatch(/\.nav__toggle\s*\{[^}]*display:\s*inline-flex/);

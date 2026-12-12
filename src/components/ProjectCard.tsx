@@ -8,10 +8,16 @@ const CATEGORY_LABELS: Record<Project["category"], string> = {
   "rust-desktop": "Rust & Desktop",
 };
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  showScreenshot = true,
+}: {
+  project: Project;
+  showScreenshot?: boolean;
+}) {
   return (
-    <article className="card">
-      {project.screenshot ? (
+    <article className="card card--row">
+      {project.screenshot && showScreenshot ? (
         <figure
           className={
             project.screenshot.height > project.screenshot.width
@@ -29,58 +35,53 @@ export function ProjectCard({ project }: { project: Project }) {
             loading="lazy"
           />
         </figure>
-      ) : (
-        <div className="card__panel" aria-hidden="true">
-          <span className="card__panel-lang">{project.language ?? CATEGORY_LABELS[project.category]}</span>
-        </div>
-      )}
+      ) : null}
       <div className="card__body">
-        <div className="card__meta-top">
+        <p className="card__meta">
           <span className="card__category">{CATEGORY_LABELS[project.category]}</span>
+          {project.language ? <span> · {project.language}</span> : null}
+          <span>
+            {" · "}Updated{" "}
+            <time dateTime={project.updatedAt}>{formatDate(project.updatedAt)}</time>
+          </span>
+          {project.stars > 0 ? (
+            <span className="card__stars">
+              {" · "}
+              <span aria-hidden="true">★ </span>
+              {project.stars} {project.stars === 1 ? "star" : "stars"}
+            </span>
+          ) : null}
           {project.badge ? <span className="card__badge">{project.badge}</span> : null}
-        </div>
+        </p>
         <h3 className="card__title">{project.title}</h3>
-        <p className="card__desc">{project.description}</p>
+        <div className="card__desc-clip">
+          <p className="card__desc">{project.description}</p>
+        </div>
         <ul className="card__tags">
-          {project.tags.map((tag) => (
+          {project.tags.slice(0, 3).map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
-        <div className="card__footer">
-          <p className="card__meta">
-            {project.language ? <span>{project.language} · </span> : null}
-            <span>
-              Updated <time dateTime={project.updatedAt}>{formatDate(project.updatedAt)}</time>
-            </span>
-            {project.stars > 0 ? (
-              <span className="card__stars">
-                {" · "}
-                <span aria-hidden="true">★ </span>
-                {project.stars} {project.stars === 1 ? "star" : "stars"}
-              </span>
-            ) : null}
-          </p>
-          <p className="card__links">
+        <p className="card__links">
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`View Repository for ${project.title} (opens in a new tab)`}
+          >
+            View Repository
+          </a>
+          {project.homepageUrl ? (
             <a
-              href={project.url}
+              href={project.homepageUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`View Repository for ${project.title} (opens in a new tab)`}
+              aria-label={`Live Demo for ${project.title} (opens in a new tab)`}
             >
-              View Repository
+              Live Demo
             </a>
-            {project.homepageUrl ? (
-              <a
-                href={project.homepageUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Live Demo for ${project.title} (opens in a new tab)`}
-              >
-                Live Demo
-              </a>
-            ) : null}
-          </p>
-        </div>
+          ) : null}
+        </p>
       </div>
     </article>
   );
