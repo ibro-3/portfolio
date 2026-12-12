@@ -1,0 +1,54 @@
+import { useEffect } from "react";
+
+const TOOLS = [
+  { src: "./icons/react.svg", alt: "React" },
+  { src: "./icons/django.svg", alt: "Django" },
+  { src: "./icons/docker.svg", alt: "Docker" },
+  { src: "./icons/github.svg", alt: "GitHub" },
+  { src: "./icons/vitest.svg", alt: "Vitest" },
+  { src: "./icons/storybook.svg", alt: "Storybook" },
+];
+
+type MomentsLoader = { mountAll: (root: ParentNode) => Promise<unknown> };
+
+export function Approach() {
+  // Mount the kit's word-highlight moment (public/moments/) after commit.
+  // The loader is idempotent; it also auto-mounts on import.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const loader = (await import(
+        new URL("./moments/moments.js", document.baseURI).href
+      )) as MomentsLoader;
+      if (!cancelled) await loader.mountAll(document);
+    })().catch(() => {
+      /* moment failed: the statement still shows in full ink (kit CSS rule) */
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <section className="section statement" id="about" data-moment="word-highlight" aria-label="Approach">
+      <div className="wrap">
+        <p className="t-label">Approach</p>
+        <p className="statement__text mo-wh__text">
+          I build the client, the API and the database: Flutter apps, React interfaces and Django
+          services, from a LAN file-sharing tool to a <strong>full-stack CRM</strong>.
+        </p>
+        <ul
+          className="statement__icons"
+          role="img"
+          aria-label={`Tools I use: ${TOOLS.map((t) => t.alt).join(", ")}`}
+        >
+          {TOOLS.map((tool) => (
+            <li key={tool.alt}>
+              <img src={tool.src} width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

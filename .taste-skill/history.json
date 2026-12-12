@@ -1,0 +1,22 @@
+{
+  "palettes": [
+    "white-mint-tiles",
+    "teal-on-paper"
+  ],
+  "types": [
+    "geist",
+    "geist"
+  ],
+  "dealt": [
+    "geist",
+    "schibsted",
+    "urbanist"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-04T13:29:43.789Z",
+      "seed": "98515cf5"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "ydj2": {
+    "title": "Yellow Djibouti",
+    "description": "Yellow Djibouti: a local directory of companies and services in Djibouti, rebuilt with Next.js and TypeScript.",
+    "category": "react-web",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Directory"
+    ],
+    "featured": true,
+    "homepageUrl": "https://ydj2.vercel.app",
+    "screenshot": {
+      "src": "./img/ydj2-home-1440.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Yellow Djibouti homepage with a business search box and category tiles",
+      "srcSet": "./img/ydj2-home-720.jpg 720w, ./img/ydj2-home-1440.jpg 1440w",
+      "sizes": "(max-width: 820px) 342px, 588px"
+    }
+  },
+  "material3-github-profile": {
+    "title": "Expressive Profile",
+    "description": "Generator of GitHub profile READMEs in Material 3 Expressive: drag-and-drop blocks, palettes, shapes and hourly-refreshed stats.",
+    "category": "react-web",
+    "tags": [
+      "React",
+      "Material 3",
+      "GitHub API"
+    ],
+    "featured": true,
+    "homepageUrl": "https://ibro-3.github.io/material3-github-profile/",
+    "screenshot": {
+      "src": "./img/m3-projects.png",
+      "width": 1440,
+      "height": 789,
+      "alt": "Project cards generated from pinned repositories in Expressive Profile",
+      "srcSet": "./img/m3-projects-720.jpg 720w, ./img/m3-projects.png 1440w",
+      "sizes": "(max-width: 820px) 342px, 1152px"
+    }
+  },
+  "nowpill": {
+    "title": "NowPill",
+    "description": "Offline Material 3 habit tracker and to-do list with streaks, freeze tokens, reminders, heatmaps and stats. No account needed.",
+    "category": "flutter",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Material 3",
+      "Offline-first"
+    ],
+    "featured": true,
+    "screenshot": {
+      "src": "./img/nowpill-store-habits.png",
+      "width": 1080,
+      "height": 2160,
+      "alt": "NowPill habits screen with a progress ring and daily habit rows",
+      "srcSet": "./img/nowpill-store-habits-540.jpg 540w, ./img/nowpill-store-habits.png 1080w",
+      "sizes": "(max-width: 820px) 342px, 400px"
+    }
+  },
+  "crm": {
+    "title": "CRM",
+    "description": "Full-stack CRM with contacts, leads and deals: Django API, React client, PostgreSQL, running in Docker.",
+    "category": "react-web",
+    "tags": [
+      "Django",
+      "React",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "featured": true
+  },
+  "wishare": {
+    "title": "Wishare",
+    "description": "LAN-only Flutter file sharing for Linux, Android and Windows: QR pairing with SRP-6a PAKE, then direct HTTPS transfers.",
+    "category": "flutter",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "HTTPS",
+      "QR pairing"
+    ],
+    "featured": true,
+    "screenshot": {
+      "src": "./img/wishare-showcase.png",
+      "width": 400,
+      "height": 620,
+      "alt": "Wishare send screen with a drop area and a selected file"
+    }
+  },
+  "ytdlp": {
+    "title": "YtDlp",
+    "description": "Flutter app that downloads media from 1,000+ sites, with bundled yt-dlp and ffmpeg on the device.",
+    "category": "flutter",
+    "tags": [
+      "Flutter",
+      "yt-dlp",
+      "ffmpeg"
+    ],
+    "featured": true
+  },
+  "component-library": {
+    "title": "Component Library",
+    "description": "React component library with Storybook documentation, Vitest tests and dark-mode support.",
+    "category": "react-web",
+    "tags": [
+      "React",
+      "Storybook",
+      "Vitest"
+    ],
+    "featured": true
+  },
+  "tasks": {
+    "title": "Tasks",
+    "description": "Flutter to-do app with smart task lists, reminders, themes and local notifications.",
+    "category": "flutter",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Notifications"
+    ]
+  },
+  "musicpl": {
+    "title": "MusicPl",
+    "description": "Flutter music player with playlists, folders and audio notifications.",
+    "category": "flutter",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Audio"
+    ]
+  },
+  "react-dashboard": {
+    "title": "React Dashboard",
+    "description": "Responsive React dashboard with charts, routing, forms and dark mode, built with Vite.",
+    "category": "react-web",
+    "tags": [
+      "React",
+      "Vite",
+      "Charts"
+    ]
+  },
+  "mailin": {
+    "title": "Mailin",
+    "description": "Native desktop email client in Rust: GTK 4 on Linux, WinUI 3 on Windows, IMAP/SMTP with a local SQLite cache.",
+    "category": "rust-desktop",
+    "tags": [
+      "Rust",
+      "GTK 4",
+      "SQLite",
+      "IMAP"
+    ],
+    "badge": "Work in progress"
+  },
+  "TextClassification": {
+    "title": "Text Classification",
+    "description": "Text classification on mental-health text with scikit-learn pipelines in a Jupyter notebook.",
+    "category": "python-ml",
+    "tags": [
+      "Python",
+      "scikit-learn",
+      "NLP",
+      "Jupyter"
+    ]
+  },
+  "SpellingCorrection": {
+    "title": "Spelling Correction",
+    "description": "Spelling correction GUI using a bigram language model and Double Metaphone phonetic matching.",
+    "category": "python-ml",
+    "tags": [
+      "Python",
+      "NLP",
+      "GUI"
+    ]
+  }
+}

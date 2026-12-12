@@ -1,0 +1,515 @@
+{
+ "start": "2026-12-06T18:16:58.795Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-06T18:32:35.977Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 31,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T18:39:39.662Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 27,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T18:49:40.203Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 8,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "service",
+  "category": "software engineering services",
+  "primary": "Contact Me",
+  "rounds": 3,
+  "start": "2026-12-06T18:16:58.795Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "b2a73942d209c0d2:be23ac8f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "b2a73942d209c0d2",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#projects \"GitHub Repository Index\"",
+    "msg": "pictures, effects and mocks cover 2% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#projects \"GitHub Repository Index\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Contact About a Project\"",
+    "msg": "51% of the section is empty: 288px of empty rows between its content, 17% beside content that covers under half the container, in its 828px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "footer#contact \"Contact About a Project\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#projects \"GitHub Repository IndexEvery public repo\"",
+    "msg": "the section is 3871px tall (4.3 screens), 2071px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#projects \"GitHub Repository IndexEvery public repo\"",
+     "#projects section.section \"GitHub Repository IndexEvery pub\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#hire \"Contact MessageTell me about a role or a\"",
+    "msg": "the section is 1047px tall (1.2 screens), 147px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#hire \"Contact MessageTell me about a role or a\"",
+     "#hire section.section.section--alt \"Contact MessageTell me about a r\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer#contact \"Contact About a ProjectSend a message an\"",
+    "msg": "the section starts at 9418px, 418px below the screen grid (10 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#contact \"Contact About a ProjectSend a message an\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#hire \"Contact MessageTell me about a role or a\"",
+    "msg": "the screen at scroll 9000px (stride 10) shows 353px of section 7 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section",
+     "neighbour"
+    ],
+    "wheres": [
+     "section#hire \"Contact MessageTell me about a role or a\"",
+     "#hire section.section.section--alt \"Contact MessageTell me about a r\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#projects \"GitHub Repository IndexEvery public repo\"",
+    "msg": "the screen at scroll 8100px (stride 9) shows 206px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#projects \"GitHub Repository IndexEvery public repo\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer#contact > div.wrap \"Contact About a ProjectSend a message an\"",
+    "msg": "footer.closing > .wrap holds 3 children: exactly two (the call, then the legal row) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer#contact > div.wrap \"Contact About a ProjectSend a message an\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#about > div.wrap > p.statement__text.mo-wh__text \"I build the client, the API and the data\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#mobile / section#directory",
+    "msg": "369px between these sections, +52% against the median 243px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hire / footer#contact",
+    "msg": "140px between these sections, -42% against the median 243px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#work / section#mobile",
+    "msg": "uneven space at the edge of a band: 113px outside its edge, 185px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header#top > a.skip-link \"Skip to content\"",
+    "msg": "\"Skip to content\" opens a section headed \"Software engineer for hire\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "nav#main-nav > a:nth-of-type(1) \"Work\"",
+    "msg": "\"Work\" opens a section headed \"A GitHub Profile Generator in Material 3\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "nav#main-nav > a:nth-of-type(2) \"Apps\"",
+    "msg": "\"Apps\" opens a section headed \"An Offline Habit Tracker in Flutter\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "nav#main-nav > a:nth-of-type(3) \"Projects\"",
+    "msg": "\"Projects\" opens a section headed \"GitHub Repository Index\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tab-wrap",
+    "where": "div.wrap > div.filters > div.filters__buttons > button.chip:nth-of-type(5) \"Rust & Desktop 1\"",
+    "msg": "the row of 5 tabs wraps onto 2 lines and leaves \"Rust & Desktop 1\" alone on the last",
+    "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header#top",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "main#main > section.hero \"Software engineer for hire\"",
+    "msg": "36% of the section is empty: 128px above its first content, 128px under its last (a.btn.btn--primary), in its 696px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "nav#main-nav > a.btn.btn--primary:nth-of-type(6) \"contact me\"",
+    "msg": "\"contact me\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "li:nth-of-type(1) > article.card > div.card__body > h3.card__title \"YtDlp\"",
+    "msg": "h3 headings in 2 sizes, 16.8px (\"GitHub Profile Blocks\") to 20.8px (x1.24)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"nowpill-store-habits.png\"",
+    "msg": "3 photographs in more than one look: lightness from 0.16 to 0.93; the odd one out is nowpill-store-habits.png",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "section#work > div.wrap > figure.frame.frame--wide > img \"m3-projects.png\"",
+    "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: m3-projects.png is 1440px (191 KB, lazy) for a 356px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Contact About a Project\"",
+    "msg": "44% of the section is empty: 64px of empty rows between its content, 38% beside content that covers under half the container, in its 974px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"10 / 4 / 3 / 2 / 1\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 130,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#projects \"GitHub Repository Index\"",
+   "msg": "pictures, effects and mocks cover 2% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#projects \"GitHub Repository Index\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "footer#contact \"Contact About a Project\"",
+   "msg": "51% of the section is empty: 288px of empty rows between its content, 17% beside content that covers under half the container, in its 828px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "footer#contact \"Contact About a Project\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#projects \"GitHub Repository IndexEvery public repo\"",
+   "msg": "the section is 3871px tall (4.3 screens), 2071px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#projects \"GitHub Repository IndexEvery public repo\"",
+    "#projects section.section \"GitHub Repository IndexEvery pub\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#hire \"Contact MessageTell me about a role or a\"",
+   "msg": "the section is 1047px tall (1.2 screens), 147px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#hire \"Contact MessageTell me about a role or a\"",
+    "#hire section.section.section--alt \"Contact MessageTell me about a r\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer#contact \"Contact About a ProjectSend a message an\"",
+   "msg": "the section starts at 9418px, 418px below the screen grid (10 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#contact \"Contact About a ProjectSend a message an\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#hire \"Contact MessageTell me about a role or a\"",
+   "msg": "the screen at scroll 9000px (stride 10) shows 353px of section 7 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section",
+    "neighbour"
+   ],
+   "wheres": [
+    "section#hire \"Contact MessageTell me about a role or a\"",
+    "#hire section.section.section--alt \"Contact MessageTell me about a r\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#projects \"GitHub Repository IndexEvery public repo\"",
+   "msg": "the screen at scroll 8100px (stride 9) shows 206px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#projects \"GitHub Repository IndexEvery public repo\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer#contact > div.wrap \"Contact About a ProjectSend a message an\"",
+   "msg": "footer.closing > .wrap holds 3 children: exactly two (the call, then the legal row) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer#contact > div.wrap \"Contact About a ProjectSend a message an\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 17,
+ "at": "2026-12-06T18:49:40.203Z",
+ "openTold": true
+}

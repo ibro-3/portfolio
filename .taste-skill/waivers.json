@@ -1,0 +1,7 @@
+[
+  {
+    "check": "cut-text",
+    "target": "URL",
+    "reason": "Diagram captions sit below their tiles by the kit's own design (diagram.css .dg-cap top:100%+6px); at 390px tier c the caption extends below the 36px tile box but stays inside the panel and fully readable."
+  }
+]

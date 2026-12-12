@@ -1,0 +1,40 @@
+:root {
+  /* Palette ported verbatim from the legacy static site (index.html). */
+  --p-bg: #f7f9f8;
+  --p-surface: #ebf0ee;
+  --p-ink: #06525c;
+  --p-muted: #17545e;
+  --p-accent: #06525c;
+  --p-accent-ink: #f7f9f8;
+  --p-action: #06525c;
+  --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c;
+  --p-inv-surface: #205d66;
+  --p-inv-ink: #f7f9f8;
+  --p-inv-muted: #c1d0d2;
+
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* Neumorphic-lite: soft dual shadows are decoration only — every raised
+     surface also carries a border, and state is never shadow-only. */
+  --neu-light: #ffffff;
+  --neu-shadow: rgb(6 82 92 / 0.14);
+  --neu-shadow-deep: rgb(6 82 92 / 0.2);
+  --neu-border: #cfdcd6;
+
+  --radius: 12px; /* soft, per tasteskill deal for service pages */
+  --header-h: 64px;
+  color-scheme: light;
+}
