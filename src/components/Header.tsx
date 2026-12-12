@@ -1,15 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useCurrentSection } from "../lib/useCurrentSection";
 
 const LINKS = [
-  { href: "#work", label: "Work" },
-  { href: "#mobile", label: "Apps" },
-  { href: "#projects", label: "Projects" },
-  { href: "#about", label: "Approach" },
-  { href: "https://github.com/ibro-3", label: "GitHub" },
+  { href: "#work", id: "work", label: "Expressive Profile" },
+  { href: "#mobile", id: "mobile", label: "NowPill" },
+  { href: "#projects", id: "projects", label: "Projects" },
+  { href: "#about", id: "about", label: "Approach" },
 ];
+
+const GITHUB = { href: "https://github.com/ibro-3", label: "GitHub" };
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const current = useCurrentSection(["work", "mobile", "projects", "about"]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header className="site-header nav" id="top">
@@ -27,10 +39,17 @@ export function Header() {
         </a>
         <nav id="main-nav" className={open ? "nav__links is-open" : "nav__links"} aria-label="Main">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={current === link.id ? "location" : undefined}
+              className={current === link.id ? "is-current" : undefined}
+              onClick={() => setOpen(false)}
+            >
               {link.label}
             </a>
           ))}
+          <a href={GITHUB.href}>{GITHUB.label}</a>
           <a className="btn btn--primary nav__cta" href="#hire" onClick={() => setOpen(false)}>
             Contact Me
           </a>
@@ -38,7 +57,7 @@ export function Header() {
         <button
           className="nav__toggle"
           type="button"
-          aria-label="Menu"
+          aria-label={open ? "Close Menu" : "Menu"}
           aria-expanded={open}
           aria-controls="main-nav"
           onClick={() => setOpen((v) => !v)}

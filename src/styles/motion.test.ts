@@ -32,4 +32,10 @@ describe("shipped CSS guards (Web Interface Guidelines)", () => {
   it("keeps one filled button style - no low-contrast secondary button", () => {
     expect(css).not.toMatch(/\.btn--secondary/);
   });
+
+  const media820 = (css.split("@media (max-width: 820px)")[1] ?? "").split("@media")[0];
+  it("hands the header to the menu button at 820px", () => {
+    expect(media820).toMatch(/\.nav__toggle\s*\{[^}]*display:\s*inline-flex/);
+    expect(media820).toMatch(/\.nav__links\s*\{[^}]*display:\s*none/);
+  });
 });
