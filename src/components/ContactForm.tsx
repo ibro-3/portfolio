@@ -60,7 +60,7 @@ export function ContactForm() {
   const describedBy = (key: FieldKey) => (errors[key] ? `field-${key}-error` : undefined);
 
   return (
-    <section className="section section--alt section--screen" id="hire" aria-labelledby="hire-h">
+    <section className="section section--alt" id="hire" aria-labelledby="hire-h">
       <div className="wrap split split--top">
         <div>
           <h2 id="hire-h">Send a Message</h2>

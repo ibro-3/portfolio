@@ -52,7 +52,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <section className="section section--screen" id="work" aria-labelledby="work-h">
+      <section className="section" id="work" aria-labelledby="work-h">
         <div className="wrap">
           <div className="split">
             <h2 id="work-h" className="split__title">
@@ -113,7 +113,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
         </div>
       </section>
 
-      <section className="section section--alt section--screen" id="mobile" aria-labelledby="mobile-h">
+      <section className="section section--alt" id="mobile" aria-labelledby="mobile-h">
         <div className="wrap split split--top">
           <div>
             <h2 id="mobile-h">NowPill</h2>
@@ -148,7 +148,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
         </div>
       </section>
 
-      <section className="section section--screen" id="directory" aria-labelledby="directory-h">
+      <section className="section" id="directory" aria-labelledby="directory-h">
         <div className="wrap">
           <div className="split split--top">
             <div>

@@ -100,7 +100,7 @@ ul {
 }
 
 .wrap {
-  width: min(1200px, 100% - 48px);
+  width: min(1200px, 100% - 128px);
   margin-inline: auto;
 }
 
@@ -160,7 +160,7 @@ ul {
 }
 
 .section {
-  padding: var(--s-9) 0;
+  padding: var(--s-8) 0;
 }
 
 .section--alt {

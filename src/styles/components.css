@@ -225,11 +225,26 @@ a:hover > .frame img {
   margin: var(--s-8) 0 0;
 }
 
-/* Flagship sections each fill one screen (content may grow them to two). */
-.section--screen {
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
+/* Screen budget: every top-level band is exactly --h screens tall. */
+.hero,
+.statement,
+.section,
+.footer {
+  min-height: calc(var(--h, 1) * 100svh);
+}
+
+#about,
+#work,
+#mobile,
+#directory,
+#hire,
+.hero,
+.footer {
+  --h: 1;
+}
+
+#projects {
+  --h: 2;
 }
 
 /* Split layouts (featured work, contact) */
@@ -362,7 +377,7 @@ a:hover > .frame img {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
 .project-grid > li {
@@ -514,23 +529,28 @@ a:hover > .frame img {
 
 .section-head--split {
   max-width: none;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--s-6);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-5);
+  align-items: start;
 }
 
 .section-head--split > div {
+  grid-column: 1 / span 6;
   max-width: 640px;
 }
 
-.section-head--split .frame--phone {
-  flex: none;
-  width: 220px;
+.section-head--split > .frame {
+  grid-column: 7 / span 6;
+  margin-top: 0;
 }
 
 .section-head--split .frame--phone img {
-  height: 260px;
+  height: 160px;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .index-note {
@@ -714,7 +734,7 @@ a:hover > .frame img {
   display: grid;
   grid-template-columns: 1.6fr repeat(4, 1fr);
   gap: var(--s-6);
-  padding-top: var(--s-7);
+  padding-top: var(--s-5);
   margin-top: auto;
 }
 
@@ -747,8 +767,8 @@ a:hover > .frame img {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-6);
-  margin-top: var(--s-7);
-  padding-top: var(--s-5);
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
   color: var(--p-inv-muted);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
@@ -763,6 +783,15 @@ a:hover > .frame img {
   .footer__grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .header__bar,
+  .nav__links {
+    gap: var(--s-3);
+  }
+
+  .nav__links a {
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-width: 820px) {
@@ -775,10 +804,6 @@ a:hover > .frame img {
   .frame--phone {
     margin-top: var(--s-5);
     margin-inline: auto;
-  }
-
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .nav__toggle {
@@ -807,14 +832,38 @@ a:hover > .frame img {
     padding: var(--s-3) 0;
   }
 
-  .nav__cta {
-    margin-top: var(--s-3);
+  .section-head--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-head--split > div,
+  .section-head--split > .frame {
+    grid-column: auto;
+  }
+
+  .footer {
+    padding-top: var(--s-4);
+  }
+
+  .footer__grid {
+    padding-top: var(--s-5);
+  }
+}
+
+@media (max-width: 640px) {
+  #hire,
+  .footer {
+    --h: 2;
   }
 }
 
 @media (max-width: 640px) {
   .wrap {
     width: calc(100% - 32px);
+  }
+
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .section {
