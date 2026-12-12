@@ -1,13 +1,13 @@
 {
  "page": "/home/ibro/Projects/portfolio/dist/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-12T17:19:27.095Z",
+ "at": "2026-12-12T19:11:35.296Z",
  "out": "/home/ibro/Projects/portfolio/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 14,
+   "screens": 11,
    "held": 0,
    "errors": [],
    "findings": [
@@ -15,60 +15,120 @@
      "check": "no-visual",
      "sev": "FAIL",
      "sel": "section#projects",
-     "text": "GitHub Repository Index",
-     "msg": "pictures, effects and mocks cover 2% of this section; a feature section needs a visual (about 25% or more)",
-     "stop": 7,
-     "crop": "1440-11-no-visual.jpg",
+     "text": "Projects",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 6,
+     "crop": "1440-10-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
-     "check": "photo-upscale",
+     "check": "no-visual",
      "sev": "FAIL",
-     "sel": "section#mobile > div.wrap.split > figure.frame.frame--phone > img",
-     "text": "img: NowPill habits screen with a progress ring a",
-     "msg": "nowpill-store-habits-540.jpg: 400x800 shown at 586x520, blown up 1.47x",
+     "sel": "section#hire",
+     "text": "Send a Message",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 8,
+     "crop": "1440-13-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "section#projects > div.wrap > ul.project-grid",
+     "text": "FLUTTER · Dart · Updated Dec 4, 2026 · ★ 1 star ",
+     "msg": "10 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 6,
+     "crop": "1440-11-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "copy-headings",
+     "sev": "FAIL",
+     "sel": "section#about > div.wrap > h2.t-label",
+     "text": "APPROACH",
+     "msg": "\"APPROACH\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Expressive Profile\", \"NowPill\", \"Yellow Djibouti\", \"Projects\", ...)",
+     "stop": 1,
+     "crop": "1440-02-copy-headings.jpg",
+     "fix": "name the thing in every heading: the product, a part, the place or a section noun"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#mobile / section#directory",
+     "text": "",
      "stop": 4,
-     "crop": "1440-08-photo-upscale.jpg",
-     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+     "msg": "374px between these sections, +105% against the median 183px of gaps at a change of ground",
+     "crop": "1440-06-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#directory / section#projects",
+     "text": "",
+     "stop": 5,
+     "msg": "366px between these sections, +67% against the median 219px",
+     "crop": "1440-08-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "empty-area",
      "sev": "FAIL",
      "sel": "footer#contact",
      "text": "Contact About a Project",
-     "msg": "51% of the section is empty: 288px of empty rows between its content, 17% beside content that covers under half the container, in its 828px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 12,
-     "crop": "1440-12-empty-area.jpg",
+     "msg": "53% of the section is empty: 288px of empty rows between its content, 20% beside content that covers under half the container, in its 852px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 9,
+     "crop": "1440-15-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
+    },
+    {
+     "check": "flush",
+     "sev": "WARN",
+     "sel": "h2#close-h",
+     "text": "Contact About a Project",
+     "msg": "its first line sits 20px under the top edge of footer#contact, where the ground changes",
+     "stop": 9,
+     "crop": "1440-16-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
     },
     {
      "check": "scroll-reveal",
      "sev": "WARN",
      "sel": "section#about > div.wrap > p.statement__text.mo-wh__text",
-     "text": "I build the client, the API and the database: Fl",
+     "text": "Small releases, tested at every layer: a Flutter",
      "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
      "stop": 1,
-     "crop": "1440-05-scroll-reveal.jpg",
+     "crop": "1440-03-scroll-reveal.jpg",
      "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
     {
-     "check": "section-gaps",
+     "check": "no-visual",
      "sev": "WARN",
-     "sel": "section#mobile / section#directory",
+     "sel": "section#mobile",
+     "text": "NowPill",
+     "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 3,
+     "crop": "1440-04-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "off-grid",
+     "sev": "WARN",
+     "sel": "section#projects > div.wrap > div.section-head.section-head--split > figure.frame.frame--phone",
      "text": "",
-     "stop": 4,
-     "msg": "369px between these sections, +52% against the median 243px of gaps at a change of ground",
-     "crop": "1440-09-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
+     "stop": 5,
+     "msg": "two common left edges of one section 4px apart: 732px (3 elements, like this one) and 728px (5)",
+     "crop": "1440-09-off-grid.jpg",
+     "fix": "move it onto the page margin, or the column edge its section uses"
     },
     {
      "check": "section-gaps",
      "sev": "WARN",
-     "sel": "section#hire / footer#contact",
+     "sel": "section#projects / section#hire",
      "text": "",
-     "stop": 12,
-     "msg": "140px between these sections, -42% against the median 243px of gaps at a change of ground",
-     "crop": "1440-13-section-gaps.jpg",
+     "stop": 8,
+     "msg": "131px between these sections, -28% against the median 183px of gaps at a change of ground",
+     "crop": "1440-14-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
@@ -77,7 +137,17 @@
      "sel": "section#work / section#mobile",
      "text": "",
      "stop": 3,
-     "msg": "uneven space at the edge of a band: 113px outside its edge, 185px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "msg": "uneven space at the edge of a band: 159px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "crop": "1440-05-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#mobile / section#directory",
+     "text": "",
+     "stop": 4,
+     "msg": "uneven space at the edge of a band: 60px outside its edge, 314px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
      "crop": "1440-07-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
@@ -86,38 +156,8 @@
      "sev": "WARN",
      "sel": "header#top > a.skip-link",
      "text": "Skip to content",
-     "msg": "\"Skip to content\" opens a section headed \"Software engineer for hire\"",
+     "msg": "\"Skip to content\" opens a section headed \"Ibrahim: software engineer for hire\"",
      "stop": null,
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "nav#main-nav > a:nth-of-type(1)",
-     "text": "Work",
-     "msg": "\"Work\" opens a section headed \"A GitHub Profile Generator in Material 3\"",
-     "stop": 0,
-     "crop": "1440-01-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "nav#main-nav > a:nth-of-type(2)",
-     "text": "Apps",
-     "msg": "\"Apps\" opens a section headed \"An Offline Habit Tracker in Flutter\"",
-     "stop": 0,
-     "crop": "1440-02-nav-labels.jpg",
-     "fix": "name each nav link after the heading of the section it opens"
-    },
-    {
-     "check": "nav-labels",
-     "sev": "WARN",
-     "sel": "nav#main-nav > a:nth-of-type(3)",
-     "text": "Projects",
-     "msg": "\"Projects\" opens a section headed \"GitHub Repository Index\"",
-     "stop": 0,
-     "crop": "1440-03-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
@@ -127,75 +167,28 @@
      "text": "Rust & Desktop 1",
      "msg": "the row of 5 tabs wraps onto 2 lines and leaves \"Rust & Desktop 1\" alone on the last",
      "stop": 6,
-     "crop": "1440-10-tab-wrap.jpg",
+     "crop": "1440-12-tab-wrap.jpg",
      "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly"
-    },
-    {
-     "check": "nav-current",
-     "sev": "WARN",
-     "sel": "header#top",
-     "text": "",
-     "stop": 1,
-     "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
-     "crop": "1440-06-nav-current.jpg",
-     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
     },
     {
      "check": "empty-area",
      "sev": "WARN",
      "sel": "main#main > section.hero",
-     "text": "Software engineer for hire",
-     "msg": "36% of the section is empty: 128px above its first content, 128px under its last (a.btn.btn--primary), in its 696px of rows (WARN over 35%, FAIL over 50%)",
+     "text": "Ibrahim: software engineer for hire",
+     "msg": "41% of the section is empty: 144px above its first content, 144px under its last (a.btn.btn--primary), in its 696px of rows (WARN over 35%, FAIL over 50%)",
      "stop": 0,
-     "crop": "1440-04-empty-area.jpg",
+     "crop": "1440-01-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
      "check": "action-repeat",
      "sev": "WARN",
-     "sel": "nav#main-nav > a.btn.btn--primary:nth-of-type(6)",
+     "sel": "header#top > div.wrap.header__bar > a.btn.btn--primary:nth-of-type(2)",
      "text": "contact me",
-     "stop": 17,
+     "stop": 12,
      "msg": "\"contact me\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-16-action-repeat.jpg",
+     "crop": "1440-17-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
-    },
-    {
-     "check": "section-height",
-     "sev": "FAIL",
-     "sel": "section#projects",
-     "text": "GitHub Repository IndexEvery public repo",
-     "msg": "the section is 3871px tall (4.3 screens), 2071px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
-     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-     "rule": "SR-2 T-height",
-     "crop": "1440-rhythm-01-section-height.jpg"
-    },
-    {
-     "check": "section-height",
-     "sev": "FAIL",
-     "sel": "section#hire",
-     "text": "Contact MessageTell me about a role or a",
-     "msg": "the section is 1047px tall (1.2 screens), 147px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
-     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
-     "rule": "SR-2 T-height"
-    },
-    {
-     "check": "section-height",
-     "sev": "FAIL",
-     "sel": "footer#contact",
-     "text": "Contact About a ProjectSend a message an",
-     "msg": "the section starts at 9418px, 418px below the screen grid (10 x 900px): sections start on whole screens (SR-2)",
-     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
-     "rule": "SR-2 T-grid"
-    },
-    {
-     "check": "section-height",
-     "sev": "FAIL",
-     "sel": "section#hire",
-     "text": "Contact MessageTell me about a role or a",
-     "msg": "the section starts at 8371px, 271px below the screen grid (9 x 900px): sections start on whole screens (SR-2)",
-     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
-     "rule": "SR-2 T-grid"
     },
     {
      "check": "section-height",
@@ -204,36 +197,18 @@
      "text": "Contact About a ProjectSend a message an",
      "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
      "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
-     "rule": "SR-2 T-fit"
+     "rule": "SR-2 T-fit",
+     "crop": "1440-rhythm-01-section-height.jpg"
     },
     {
-     "check": "one-section",
+     "check": "one-heading",
      "sev": "FAIL",
-     "sel": "section#hire",
-     "text": "Contact MessageTell me about a role or a",
-     "msg": "the screen at scroll 9000px (stride 10) shows 353px of section 7 and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
-     "rule": "SR-4 T-views",
-     "crop": "1440-rhythm-02-one-section.jpg"
-    },
-    {
-     "check": "one-section",
-     "sev": "FAIL",
-     "sel": "section#projects",
-     "text": "GitHub Repository IndexEvery public repo",
-     "msg": "the screen at scroll 8100px (stride 9) shows 206px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
-     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
-     "rule": "SR-4 T-views"
-    },
-    {
-     "check": "container-edges",
-     "sev": "FAIL",
-     "sel": "footer#contact > div.wrap",
-     "text": "Contact About a ProjectSend a message an",
-     "msg": "footer.closing > .wrap holds 3 children: exactly two (the call, then the legal row) (SR-6)",
-     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
-     "rule": "SR-6 T1-structure",
-     "crop": "1440-rhythm-03-container-edges.jpg"
+     "sel": "h2#work-h",
+     "text": "Expressive Profile",
+     "msg": "headings of two sections show whole on one screen at 6 of 145 scroll positions (4.1%; at scroll 1050, 1100, 1150, 1200px), here with \"Small\": at most 3% on a desktop (SR-5)",
+     "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+     "rule": "SR-5 T2",
+     "crop": "1440-rhythm-02-one-heading.jpg"
     }
    ],
    "glAsked": 0
@@ -241,7 +216,7 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 19,
+   "screens": 16,
    "held": 0,
    "errors": [],
    "findings": [
@@ -249,60 +224,130 @@
      "check": "no-visual",
      "sev": "FAIL",
      "sel": "section#projects",
-     "text": "GitHub Repository Index",
-     "msg": "pictures, effects and mocks cover 1% of this section; a feature section needs a visual (about 25% or more)",
+     "text": "Projects",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
      "stop": 7,
-     "crop": "390-04-no-visual.jpg",
+     "crop": "390-05-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
-     "check": "photo-upscale",
+     "check": "no-visual",
      "sev": "FAIL",
-     "sel": "section#work > div.wrap > figure.frame.frame--wide > img",
-     "text": "img: Project cards generated from pinned reposito",
-     "msg": "m3-projects-720.jpg: 342x187 shown at 356x400, blown up 2.14x",
-     "stop": 3,
-     "crop": "390-01-photo-upscale.jpg",
-     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+     "sel": "section#hire",
+     "text": "Send a Message",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 11,
+     "crop": "390-08-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
-     "check": "photo-upscale",
+     "check": "card-visual",
      "sev": "FAIL",
-     "sel": "div.wrap > div.split.split--top > figure.frame.frame--wide > img",
-     "text": "img: Yellow Djibouti homepage with a business sea",
-     "msg": "ydj2-home-720.jpg: 342x213 shown at 356x400, blown up 1.88x",
-     "stop": 6,
-     "crop": "390-03-photo-upscale.jpg",
-     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+     "sel": "section#projects > div.wrap > ul.project-grid",
+     "text": "FLUTTER · Dart · Updated Dec 4, 2026 · ★ 1 star ",
+     "msg": "10 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 7,
+     "crop": "390-06-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#hire / footer#contact",
+     "text": "",
+     "stop": 12,
+     "msg": "654px between these sections, +596% against the median 94px of gaps at a change of ground",
+     "crop": "390-09-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "flush",
+     "sev": "WARN",
+     "sel": "h2#close-h",
+     "text": "Contact About a Project",
+     "msg": "its first line sits 13px under the top edge of footer#contact, where the ground changes",
+     "stop": 12,
+     "crop": "390-10-flush.jpg",
+     "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "nav:nth-of-type(4) > ul > li:nth-of-type(3) > a",
+     "text": "X",
+     "msg": "a 10x44px tap target: under the 44px a phone needs",
+     "stop": 15,
+     "crop": "390-13-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "WARN",
+     "sel": "section#about",
+     "text": "APPROACH Small releases, tested at every layer: ",
+     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+     "stop": 1,
+     "crop": "390-01-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "section#work",
+     "text": "Expressive Profile",
+     "msg": "pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 2,
+     "crop": "390-02-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "section#directory",
+     "text": "Yellow Djibouti",
+     "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 5,
+     "crop": "390-03-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
      "check": "heading-scale",
      "sev": "WARN",
-     "sel": "li:nth-of-type(1) > article.card > div.card__body > h3.card__title",
+     "sel": "li:nth-of-type(1) > article.card.card--row > div.card__body > h3.card__title",
      "text": "YtDlp",
      "msg": "h3 headings in 2 sizes, 16.8px (\"GitHub Profile Blocks\") to 20.8px (x1.24)",
      "stop": 7,
-     "crop": "390-05-heading-scale.jpg",
+     "crop": "390-07-heading-scale.jpg",
      "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
     },
     {
      "check": "photo-set",
      "sev": "WARN",
-     "sel": "section#mobile > div.wrap.split > figure.frame.frame--phone > img",
-     "text": "nowpill-store-habits-540.jpg",
-     "stop": 4,
-     "msg": "3 photographs in more than one look: lightness from 0.16 to 0.93; the odd one out is nowpill-store-habits-540.jpg",
-     "crop": "390-02-photo-set.jpg",
+     "sel": "div.wrap > div.split.split--top > figure.frame.frame--wide > img",
+     "text": "ydj2-home-720.jpg",
+     "stop": 5,
+     "msg": "4 photographs in more than one look: lightness from 0.16 to 0.91; the odd one out is ydj2-home-720.jpg",
+     "crop": "390-04-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
+    },
+    {
+     "check": "empty-area",
+     "sev": "WARN",
+     "sel": "section#hire",
+     "text": "Send a Message",
+     "msg": "36% of the section is empty: 576px under its last (p.t-small), in its 1592px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 12,
+     "crop": "390-11-empty-area.jpg",
+     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
      "check": "empty-area",
      "sev": "WARN",
      "sel": "footer#contact",
      "text": "Contact About a Project",
-     "msg": "44% of the section is empty: 64px of empty rows between its content, 38% beside content that covers under half the container, in its 974px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 18,
-     "crop": "390-06-empty-area.jpg",
+     "msg": "41% of the section is empty: 672px of empty rows between its content, in its 1648px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 13,
+     "crop": "390-12-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     }
    ],
@@ -322,7 +367,7 @@
  ],
  "shaders": 0,
  "hidden": {
-  "screens": 13,
+  "screens": 10,
   "quick": true
  },
  "sweep": {
@@ -340,11 +385,22 @@
   "width": 320,
   "height": 640,
   "errors": [],
-  "findings": []
+  "findings": [
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "nav:nth-of-type(4) > ul > li:nth-of-type(3) > a",
+    "text": "X",
+    "msg": "a 10x44px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-01-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   }
+  ]
  },
  "counts": {
-  "FAIL": 14,
-  "WARN": 15
+  "FAIL": 13,
+  "WARN": 21
  },
  "checks": {
   "assets": "PASS",
@@ -352,7 +408,7 @@
   "gl-fallback": "PASS",
   "empty-visual": "PASS",
   "hero-fill": "PASS",
-  "flush": "PASS",
+  "flush": "WARN",
   "placeholder": "PASS",
   "sample-label": "PASS",
   "caption": "PASS",
@@ -365,7 +421,7 @@
   "hover-spill": "not checked",
   "overlap-text": "PASS",
   "collide": "PASS",
-  "tap-size": "PASS",
+  "tap-size": "WARN",
   "row-gap": "PASS",
   "cut-text": "PASS",
   "fold-cut": "PASS",
@@ -379,7 +435,7 @@
   "webgl": "PASS",
   "no-visual": "FAIL",
   "text-only": "PASS",
-  "card-visual": "PASS",
+  "card-visual": "FAIL",
   "hidden-visual": "not checked",
   "card-family": "PASS",
   "card-layout": "PASS",
@@ -396,13 +452,13 @@
   "pricing-tiers": "PASS",
   "copy-headline": "PASS",
   "copy-fact": "PASS",
-  "copy-headings": "PASS",
+  "copy-headings": "FAIL",
   "copy-buttons": "PASS",
   "copy-actions": "PASS",
   "heading-scale": "WARN",
   "stagger": "PASS",
   "top-stagger": "PASS",
-  "off-grid": "PASS",
+  "off-grid": "WARN",
   "col-edge": "PASS",
   "right-edge": "PASS",
   "centre-axis": "PASS",
@@ -411,12 +467,12 @@
   "text-contrast": "PASS",
   "body-size": "PASS",
   "busy-ground": "PASS",
-  "section-gaps": "WARN",
+  "section-gaps": "FAIL",
   "proximity": "PASS",
   "hole": "PASS",
   "links": "PASS",
   "forms": "not checked",
-  "photo-upscale": "FAIL",
+  "photo-upscale": "PASS",
   "photo-set": "WARN",
   "photo-credit": "PASS",
   "nav-family": "PASS",
@@ -433,7 +489,7 @@
   "fade-cut": "PASS",
   "photo-weight": "PASS",
   "copy-length": "PASS",
-  "nav-current": "WARN",
+  "nav-current": "PASS",
   "progress-bar": "PASS",
   "photo-repeat": "PASS",
   "button-contrast": "PASS",
@@ -462,9 +518,9 @@
   "hero-screen": "PASS",
   "section-height": "FAIL",
   "section-air": "PASS",
-  "one-section": "FAIL",
-  "one-heading": "PASS",
-  "container-edges": "FAIL",
+  "one-section": "PASS",
+  "one-heading": "FAIL",
+  "container-edges": "PASS",
   "row-lines": "PASS",
   "split-pair": "PASS",
   "motion-layer": "PASS",
