@@ -1,34 +1,16 @@
 {
- "start": "2026-12-06T18:16:58.795Z",
- "round": 3,
+ "start": "2026-12-12T17:19:17.063Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "fail",
  "history": [
   {
-   "at": "2026-12-06T18:32:35.977Z",
+   "at": "2026-12-12T17:21:54.303Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 31,
+   "fails": 11,
    "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-06T18:39:39.662Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 27,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-06T18:49:40.203Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 8,
-   "round": 3,
    "reused": false,
    "stopHookActive": false
   }
@@ -42,15 +24,15 @@
   "category": "software engineering services",
   "primary": "Contact Me",
   "rounds": 3,
-  "start": "2026-12-06T18:16:58.795Z",
+  "start": "2026-12-12T17:19:17.063Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "b2a73942d209c0d2:be23ac8f",
+ "roundKey": "bbe726beea08e979:be23ac8f",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "b2a73942d209c0d2",
+ "fp": "bbe726beea08e979",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -69,6 +51,22 @@
     ],
     "wheres": [
      "section#projects \"GitHub Repository Index\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"img: NowPill habits screen with a progre\"",
+    "msg": "nowpill-store-habits-540.jpg: 400x800 shown at 586x520, blown up 1.47x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"img: NowPill habits screen with a progre\""
     ]
    },
    {
@@ -189,6 +187,38 @@
     ],
     "wheres": [
      "footer#contact > div.wrap \"Contact About a ProjectSend a message an\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "section#work > div.wrap > figure.frame.frame--wide > img \"img: Project cards generated from pinned\"",
+    "msg": "m3-projects-720.jpg: 342x187 shown at 356x400, blown up 2.14x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "section#work > div.wrap > figure.frame.frame--wide > img \"img: Project cards generated from pinned\""
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"img: Yellow Djibouti homepage with a bus\"",
+    "msg": "ydj2-home-720.jpg: 342x213 shown at 356x400, blown up 1.88x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"img: Yellow Djibouti homepage with a bus\""
     ]
    }
   ],
@@ -325,19 +355,9 @@
    },
    {
     "check": "photo-set",
-    "where": "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"nowpill-store-habits.png\"",
-    "msg": "3 photographs in more than one look: lightness from 0.16 to 0.93; the odd one out is nowpill-store-habits.png",
+    "where": "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"nowpill-store-habits-540.jpg\"",
+    "msg": "3 photographs in more than one look: lightness from 0.16 to 0.93; the odd one out is nowpill-store-habits-540.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "photo-weight",
-    "where": "section#work > div.wrap > figure.frame.frame--wide > img \"m3-projects.png\"",
-    "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: m3-projects.png is 1440px (191 KB, lazy) for a 356px frame; on a phone it arrives late and its frame shows only its ground until then",
-    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
     "widths": [
      390
     ],
@@ -365,8 +385,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 130,
-   "layout": 14
+   "consistency": 133,
+   "layout": 15
   }
  },
  "open": [
@@ -385,6 +405,22 @@
    ],
    "wheres": [
     "section#projects \"GitHub Repository Index\""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"img: NowPill habits screen with a progre\"",
+   "msg": "nowpill-store-habits-540.jpg: 400x800 shown at 586x520, blown up 1.47x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "section#mobile > div.wrap.split > figure.frame.frame--phone > img \"img: NowPill habits screen with a progre\""
    ]
   },
   {
@@ -506,10 +542,41 @@
    "wheres": [
     "footer#contact > div.wrap \"Contact About a ProjectSend a message an\""
    ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "section#work > div.wrap > figure.frame.frame--wide > img \"img: Project cards generated from pinned\"",
+   "msg": "m3-projects-720.jpg: 342x187 shown at 356x400, blown up 2.14x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "section#work > div.wrap > figure.frame.frame--wide > img \"img: Project cards generated from pinned\""
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"img: Yellow Djibouti homepage with a bus\"",
+   "msg": "ydj2-home-720.jpg: 342x213 shown at 356x400, blown up 1.88x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"img: Yellow Djibouti homepage with a bus\""
+   ]
   }
  ],
  "waived": [],
- "warnCount": 17,
- "at": "2026-12-06T18:49:40.203Z",
- "openTold": true
+ "warnCount": 16,
+ "at": "2026-12-12T17:21:54.303Z"
 }
