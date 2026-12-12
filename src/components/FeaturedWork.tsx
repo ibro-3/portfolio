@@ -56,7 +56,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
         <div className="wrap">
           <div className="split">
             <h2 id="work-h" className="split__title">
-              A GitHub Profile Generator in Material 3
+              Expressive Profile
             </h2>
             <div>
               <p className="t-lead">{generator?.description ?? GENERATOR_FALLBACK.description}</p>
@@ -116,7 +116,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
       <section className="section section--alt section--screen" id="mobile" aria-labelledby="mobile-h">
         <div className="wrap split split--top">
           <div>
-            <h2 id="mobile-h">An Offline Habit Tracker in Flutter</h2>
+            <h2 id="mobile-h">NowPill</h2>
             <p className="t-lead">{nowpill?.description ?? NOWPILL_FALLBACK.description}</p>
             <p>
               <a
@@ -152,7 +152,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
         <div className="wrap">
           <div className="split split--top">
             <div>
-              <h2 id="directory-h">Yellow Djibouti: Local Services Directory in Next.js</h2>
+              <h2 id="directory-h">Yellow Djibouti</h2>
               <p className="t-lead">{directory?.description ?? DIRECTORY_FALLBACK.description}</p>
               <p>
                 <a

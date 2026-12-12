@@ -1,7 +1,7 @@
 {
  "page": "/home/ibro/Projects/portfolio/dist/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-06T18:47:16.217Z",
+ "at": "2026-12-12T17:19:27.095Z",
  "out": "/home/ibro/Projects/portfolio/.taste-skill/gate/consistency",
  "widths": [
   {
@@ -18,8 +18,18 @@
      "text": "GitHub Repository Index",
      "msg": "pictures, effects and mocks cover 2% of this section; a feature section needs a visual (about 25% or more)",
      "stop": 7,
-     "crop": "1440-10-no-visual.jpg",
+     "crop": "1440-11-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "section#mobile > div.wrap.split > figure.frame.frame--phone > img",
+     "text": "img: NowPill habits screen with a progress ring a",
+     "msg": "nowpill-store-habits-540.jpg: 400x800 shown at 586x520, blown up 1.47x",
+     "stop": 4,
+     "crop": "1440-08-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
     },
     {
      "check": "empty-area",
@@ -28,7 +38,7 @@
      "text": "Contact About a Project",
      "msg": "51% of the section is empty: 288px of empty rows between its content, 17% beside content that covers under half the container, in its 828px of rows (WARN over 35%, FAIL over 50%)",
      "stop": 12,
-     "crop": "1440-11-empty-area.jpg",
+     "crop": "1440-12-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
@@ -48,7 +58,7 @@
      "text": "",
      "stop": 4,
      "msg": "369px between these sections, +52% against the median 243px of gaps at a change of ground",
-     "crop": "1440-08-section-gaps.jpg",
+     "crop": "1440-09-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
@@ -58,7 +68,7 @@
      "text": "",
      "stop": 12,
      "msg": "140px between these sections, -42% against the median 243px of gaps at a change of ground",
-     "crop": "1440-12-section-gaps.jpg",
+     "crop": "1440-13-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
@@ -117,7 +127,7 @@
      "text": "Rust & Desktop 1",
      "msg": "the row of 5 tabs wraps onto 2 lines and leaves \"Rust & Desktop 1\" alone on the last",
      "stop": 6,
-     "crop": "1440-09-tab-wrap.jpg",
+     "crop": "1440-10-tab-wrap.jpg",
      "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly"
     },
     {
@@ -147,7 +157,7 @@
      "text": "contact me",
      "stop": 17,
      "msg": "\"contact me\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-15-action-repeat.jpg",
+     "crop": "1440-16-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
     },
     {
@@ -242,8 +252,28 @@
      "text": "GitHub Repository Index",
      "msg": "pictures, effects and mocks cover 1% of this section; a feature section needs a visual (about 25% or more)",
      "stop": 7,
-     "crop": "390-03-no-visual.jpg",
+     "crop": "390-04-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "section#work > div.wrap > figure.frame.frame--wide > img",
+     "text": "img: Project cards generated from pinned reposito",
+     "msg": "m3-projects-720.jpg: 342x187 shown at 356x400, blown up 2.14x",
+     "stop": 3,
+     "crop": "390-01-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
+    },
+    {
+     "check": "photo-upscale",
+     "sev": "FAIL",
+     "sel": "div.wrap > div.split.split--top > figure.frame.frame--wide > img",
+     "text": "img: Yellow Djibouti homepage with a business sea",
+     "msg": "ydj2-home-720.jpg: 342x213 shown at 356x400, blown up 1.88x",
+     "stop": 6,
+     "crop": "390-03-photo-upscale.jpg",
+     "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)"
     },
     {
      "check": "heading-scale",
@@ -252,28 +282,18 @@
      "text": "YtDlp",
      "msg": "h3 headings in 2 sizes, 16.8px (\"GitHub Profile Blocks\") to 20.8px (x1.24)",
      "stop": 7,
-     "crop": "390-04-heading-scale.jpg",
+     "crop": "390-05-heading-scale.jpg",
      "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
     },
     {
      "check": "photo-set",
      "sev": "WARN",
      "sel": "section#mobile > div.wrap.split > figure.frame.frame--phone > img",
-     "text": "nowpill-store-habits.png",
+     "text": "nowpill-store-habits-540.jpg",
      "stop": 4,
-     "msg": "3 photographs in more than one look: lightness from 0.16 to 0.93; the odd one out is nowpill-store-habits.png",
+     "msg": "3 photographs in more than one look: lightness from 0.16 to 0.93; the odd one out is nowpill-store-habits-540.jpg",
      "crop": "390-02-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
-    },
-    {
-     "check": "photo-weight",
-     "sev": "WARN",
-     "sel": "section#work > div.wrap > figure.frame.frame--wide > img",
-     "text": "m3-projects.png",
-     "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: m3-projects.png is 1440px (191 KB, lazy) for a 356px frame; on a phone it arrives late and its frame shows only its ground until then",
-     "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
-     "stop": 3,
-     "crop": "390-01-photo-weight.jpg"
     },
     {
      "check": "empty-area",
@@ -282,7 +302,7 @@
      "text": "Contact About a Project",
      "msg": "44% of the section is empty: 64px of empty rows between its content, 38% beside content that covers under half the container, in its 974px of rows (WARN over 35%, FAIL over 50%)",
      "stop": 18,
-     "crop": "390-05-empty-area.jpg",
+     "crop": "390-06-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     }
    ],
@@ -323,8 +343,8 @@
   "findings": []
  },
  "counts": {
-  "FAIL": 11,
-  "WARN": 16
+  "FAIL": 14,
+  "WARN": 15
  },
  "checks": {
   "assets": "PASS",
@@ -396,7 +416,7 @@
   "hole": "PASS",
   "links": "PASS",
   "forms": "not checked",
-  "photo-upscale": "PASS",
+  "photo-upscale": "FAIL",
   "photo-set": "WARN",
   "photo-credit": "PASS",
   "nav-family": "PASS",
@@ -411,7 +431,7 @@
   "tab-wrap": "WARN",
   "effects-fit": "PASS",
   "fade-cut": "PASS",
-  "photo-weight": "WARN",
+  "photo-weight": "PASS",
   "copy-length": "PASS",
   "nav-current": "WARN",
   "progress-bar": "PASS",

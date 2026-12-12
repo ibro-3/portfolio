@@ -33,7 +33,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     <section className="section" id="projects" aria-labelledby="projects-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="projects-h">GitHub Repository Index</h2>
+          <h2 id="projects-h">Projects</h2>
           <p className="t-lead">Every public repository, synced from GitHub weekly.</p>
         </div>
 

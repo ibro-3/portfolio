@@ -24,7 +24,7 @@ describe("FeaturedWork", () => {
     expect(container.querySelector("#work")).not.toBeNull();
     expect(container.querySelector("#mobile")).not.toBeNull();
     expect(container.querySelector("#directory")).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "A GitHub Profile Generator in Material 3" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Expressive Profile" })).toBeInTheDocument();
   });
 
   it("renders a labelled stack panel instead of an image when no screenshot exists", () => {

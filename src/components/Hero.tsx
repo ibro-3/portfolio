@@ -6,11 +6,10 @@ export function Hero({ repoCount }: { repoCount: number }) {
       <div className="wrap">
         <div className="hero__grid hero-text">
           <div className="hero__text">
-            <h1 id="hero-h">Software engineer for hire</h1>
+            <h1 id="hero-h">Ibrahim: software engineer for hire</h1>
             <p className="hero__lead">
-              I’m Ibrahim. I build Flutter apps, React interfaces and Django services, from a LAN
-              file-sharing app to a full-stack CRM. {formatNumber(repoCount)} public repositories are
-              on GitHub.
+              I’m Ibrahim. I build Flutter apps, React interfaces and Django services, and{" "}
+              {formatNumber(repoCount)} public repositories are on GitHub.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href="#hire">
