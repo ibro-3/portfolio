@@ -15,7 +15,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
               <a className="btn btn--primary" href="#hire">
                 Contact Me
               </a>
-              <a className="btn btn--secondary" href="#work">
+              <a className="link" href="#work">
                 See the Work
               </a>
             </div>

@@ -35,22 +35,6 @@
   border-color: var(--p-inv-surface);
 }
 
-.btn--secondary {
-  background: transparent;
-  color: var(--p-ink);
-  border-color: var(--p-ink);
-}
-
-.btn--secondary:hover {
-  background: var(--p-surface);
-}
-
-.btn--xl {
-  min-height: 60px;
-  padding: var(--s-4) var(--s-7);
-  font-size: 1.1rem;
-}
-
 .link {
   font-weight: 600;
   color: var(--p-accent);
@@ -60,6 +44,10 @@
 }
 
 .link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
   text-decoration-thickness: 2px;
 }
 
@@ -181,6 +169,15 @@
 .frame img {
   width: 100%;
   object-fit: cover;
+}
+
+.frame img {
+  transition: transform 220ms ease-out;
+}
+
+.frame a:hover img,
+a:hover > .frame img {
+  transform: scale(1.02);
 }
 
 /* Statement band */

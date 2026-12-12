@@ -28,4 +28,8 @@ describe("shipped CSS guards (Web Interface Guidelines)", () => {
   it("sets scroll-margin for anchored sections under the sticky header", () => {
     expect(css).toContain("scroll-margin-top");
   });
+
+  it("keeps one filled button style - no low-contrast secondary button", () => {
+    expect(css).not.toMatch(/\.btn--secondary/);
+  });
 });
