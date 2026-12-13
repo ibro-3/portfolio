@@ -1,34 +1,25 @@
 {
- "start": "2026-12-12T17:19:17.063Z",
- "round": 3,
+ "start": "2026-12-13T07:20:27.492Z",
+ "round": 2,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "fail",
  "history": [
   {
-   "at": "2026-12-12T17:21:54.303Z",
+   "at": "2026-12-13T07:22:35.764Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 11,
+   "fails": 5,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-12T19:04:30.494Z",
+   "at": "2026-12-13T07:25:23.871Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 15,
+   "fails": 3,
    "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-12T19:13:43.279Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 7,
-   "round": 3,
    "reused": false,
    "stopHookActive": false
   }
@@ -42,15 +33,15 @@
   "category": "software engineering services",
   "primary": "Contact Me",
   "rounds": 3,
-  "start": "2026-12-12T17:19:17.063Z",
+  "start": "2026-12-13T07:20:27.492Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "f2a47df4027f2b34:cae41e15",
+ "roundKey": "c286e98c2b3d4e21:27f76a36",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "f2a47df4027f2b34",
+ "fp": "c286e98c2b3d4e21",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -107,7 +98,7 @@
    },
    {
     "check": "copy-headings",
-    "where": "section#about > div.wrap > h2.t-label \"APPROACH\"",
+    "where": "h2#about-h \"APPROACH\"",
     "msg": "\"APPROACH\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Expressive Profile\", \"NowPill\", \"Yellow Djibouti\", \"Projects\", ...)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
@@ -118,7 +109,7 @@
      "copy-headings"
     ],
     "wheres": [
-     "section#about > div.wrap > h2.t-label \"APPROACH\""
+     "h2#about-h \"APPROACH\""
     ]
    },
    {
@@ -154,57 +145,9 @@
     ]
    },
    {
-    "check": "empty-area",
-    "where": "footer#contact \"Contact About a Project\"",
-    "msg": "53% of the section is empty: 288px of empty rows between its content, 20% beside content that covers under half the container, in its 852px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-area"
-    ],
-    "wheres": [
-     "footer#contact \"Contact About a Project\""
-    ]
-   },
-   {
-    "check": "section-height",
-    "where": "footer#contact \"Contact About a ProjectSend a message an\"",
-    "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
-    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-height"
-    ],
-    "wheres": [
-     "footer#contact \"Contact About a ProjectSend a message an\""
-    ]
-   },
-   {
-    "check": "one-heading",
-    "where": "h2#work-h \"Expressive Profile\"",
-    "msg": "headings of two sections show whole on one screen at 6 of 145 scroll positions (4.1%; at scroll 1050, 1100, 1150, 1200px), here with \"Small\": at most 3% on a desktop (SR-5)",
-    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "one-heading"
-    ],
-    "wheres": [
-     "h2#work-h \"Expressive Profile\""
-    ]
-   },
-   {
     "check": "section-gaps",
     "where": "section#hire / footer#contact",
-    "msg": "654px between these sections, +596% against the median 94px of gaps at a change of ground",
+    "msg": "670px between these sections, +981% against the median 62px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -215,22 +158,6 @@
     ],
     "wheres": [
      "section#hire / footer#contact"
-    ]
-   },
-   {
-    "check": "screen-height",
-    "where": "#projects section.section \"ProjectsEvery public repository,\"",
-    "msg": "2680px, 3.18 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
-    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-    "widths": [
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "screen-height"
-    ],
-    "wheres": [
-     "#projects section.section \"ProjectsEvery public repository,\""
     ]
    }
   ],
@@ -248,11 +175,12 @@
    },
    {
     "check": "scroll-reveal",
-    "where": "section#about > div.wrap > p.statement__text.mo-wh__text \"Small releases, tested at every layer: a\"",
+    "where": "section#about \"APPROACH Small releases, tested at every\"",
     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
@@ -337,6 +265,17 @@
     "from": "consistency"
    },
    {
+    "check": "empty-area",
+    "where": "footer#contact \"Contact About a Project\"",
+    "msg": "50% of the section is empty: 240px of empty rows between its content, 21% beside content that covers under half the container, in its 804px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "action-repeat",
     "where": "header#top > div.wrap.header__bar > a.btn.btn--primary:nth-of-type(2) \"contact me\"",
     "msg": "\"contact me\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
@@ -354,16 +293,6 @@
     "widths": [
      390,
      320
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "scroll-reveal",
-    "where": "section#about \"APPROACH Small releases, tested at every\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     390
     ],
     "from": "consistency"
    },
@@ -400,7 +329,7 @@
    {
     "check": "photo-set",
     "where": "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"ydj2-home-720.jpg\"",
-    "msg": "4 photographs in more than one look: lightness from 0.16 to 0.91; the odd one out is ydj2-home-720.jpg",
+    "msg": "3 photographs in more than one look: lightness from 0.16 to 0.58; the odd one out is ydj2-home-720.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -410,17 +339,7 @@
    {
     "check": "empty-area",
     "where": "section#hire \"Send a Message\"",
-    "msg": "36% of the section is empty: 576px under its last (p.t-small), in its 1592px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "empty-area",
-    "where": "footer#contact \"Contact About a Project\"",
-    "msg": "41% of the section is empty: 672px of empty rows between its content, in its 1648px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "37% of the section is empty: 608px under its last (p.t-small), in its 1624px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
@@ -439,8 +358,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 113,
-   "layout": 15
+   "consistency": 111,
+   "layout": 16
   }
  },
  "open": [
@@ -477,57 +396,9 @@
    ]
   },
   {
-   "check": "empty-area",
-   "where": "footer#contact \"Contact About a Project\"",
-   "msg": "53% of the section is empty: 288px of empty rows between its content, 20% beside content that covers under half the container, in its 852px of rows (WARN over 35%, FAIL over 50%)",
-   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-area"
-   ],
-   "wheres": [
-    "footer#contact \"Contact About a Project\""
-   ]
-  },
-  {
-   "check": "section-height",
-   "where": "footer#contact \"Contact About a ProjectSend a message an\"",
-   "msg": "the section's content does not fit it: its lowest content ends 874px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
-   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-height"
-   ],
-   "wheres": [
-    "footer#contact \"Contact About a ProjectSend a message an\""
-   ]
-  },
-  {
-   "check": "one-heading",
-   "where": "h2#work-h \"Expressive Profile\"",
-   "msg": "headings of two sections show whole on one screen at 6 of 145 scroll positions (4.1%; at scroll 1050, 1100, 1150, 1200px), here with \"Small\": at most 3% on a desktop (SR-5)",
-   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "one-heading"
-   ],
-   "wheres": [
-    "h2#work-h \"Expressive Profile\""
-   ]
-  },
-  {
    "check": "section-gaps",
    "where": "section#hire / footer#contact",
-   "msg": "654px between these sections, +596% against the median 94px of gaps at a change of ground",
+   "msg": "670px between these sections, +981% against the median 62px of gaps at a change of ground",
    "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
     390
@@ -538,22 +409,6 @@
    ],
    "wheres": [
     "section#hire / footer#contact"
-   ]
-  },
-  {
-   "check": "screen-height",
-   "where": "#projects section.section \"ProjectsEvery public repository,\"",
-   "msg": "2680px, 3.18 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
-   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "screen-height"
-   ],
-   "wheres": [
-    "#projects section.section \"ProjectsEvery public repository,\""
    ]
   }
  ],
@@ -614,7 +469,7 @@
   },
   {
    "check": "copy-headings",
-   "where": "section#about > div.wrap > h2.t-label \"APPROACH\"",
+   "where": "h2#about-h \"APPROACH\"",
    "msg": "\"APPROACH\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Expressive Profile\", \"NowPill\", \"Yellow Djibouti\", \"Projects\", ...)",
    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
    "widths": [
@@ -625,12 +480,11 @@
     "copy-headings"
    ],
    "wheres": [
-    "section#about > div.wrap > h2.t-label \"APPROACH\""
+    "h2#about-h \"APPROACH\""
    ],
    "reason": "These headings are real product and section names (Expressive Profile, NowPill, Yellow Djibouti, Projects, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
  ],
- "warnCount": 20,
- "at": "2026-12-12T19:13:43.279Z",
- "openTold": true
+ "warnCount": 19,
+ "at": "2026-12-13T07:25:23.871Z"
 }

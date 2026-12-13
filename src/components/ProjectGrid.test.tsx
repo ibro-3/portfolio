@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Project } from "../data/projects";
-import { MAX_VISIBLE_PROJECTS, ProjectGrid } from "./ProjectGrid";
+import {
+  MAX_VISIBLE_PROJECTS,
+  PHONE_MAX_VISIBLE_PROJECTS,
+  ProjectGrid,
+  visibleLimit,
+} from "./ProjectGrid";
 
 const projects: Project[] = [
   {
@@ -87,6 +92,11 @@ describe("ProjectGrid", () => {
   it("announces the result count in a polite live region", () => {
     render(<ProjectGrid projects={projects} />);
     expect(screen.getByRole("status")).toHaveTextContent("2 projects");
+  });
+
+  it("keeps a shorter index on phones so the section stays two screens", () => {
+    expect(visibleLimit(false)).toBe(MAX_VISIBLE_PROJECTS);
+    expect(visibleLimit(true)).toBe(PHONE_MAX_VISIBLE_PROJECTS);
   });
 
   it("caps the rendered index and points the rest at GitHub", () => {

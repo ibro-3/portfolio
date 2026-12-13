@@ -16,7 +16,7 @@
   },
   {
     "check": "copy-headings",
-    "target": "section#about > div.wrap > h2.t-label",
+    "target": "h2#about-h",
     "reason": "These headings are real product and section names (Expressive Profile, NowPill, Yellow Djibouti, Projects, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
 ]

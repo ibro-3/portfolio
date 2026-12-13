@@ -1,10 +1,37 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CATEGORY_FILTERS, filterProjects, type Category, type Project } from "../data/projects";
 import { formatNumber } from "../lib/format";
 import { useQueryParam } from "../lib/useQueryParam";
 import { ProjectCard } from "./ProjectCard";
 
 export const MAX_VISIBLE_PROJECTS = 10;
+/** A phone column holds one card per row, so the index keeps half of them and links the rest. */
+export const PHONE_MAX_VISIBLE_PROJECTS = 5;
+
+export function visibleLimit(isPhone: boolean): number {
+  return isPhone ? PHONE_MAX_VISIBLE_PROJECTS : MAX_VISIBLE_PROJECTS;
+}
+
+const PHONE_QUERY = "(max-width: 640px)";
+
+function useIsPhone(): boolean {
+  const [isPhone, setIsPhone] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(PHONE_QUERY).matches,
+  );
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const list = window.matchMedia(PHONE_QUERY);
+    const onChange = () => setIsPhone(list.matches);
+    list.addEventListener("change", onChange);
+    return () => list.removeEventListener("change", onChange);
+  }, []);
+
+  return isPhone;
+}
 
 function isCategory(value: string): value is Category {
   return CATEGORY_FILTERS.some((c) => c.id === value);
@@ -31,7 +58,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     [sorted, category, query],
   );
 
-  const visible = filtered.slice(0, MAX_VISIBLE_PROJECTS);
+  const isPhone = useIsPhone();
+  const visible = filtered.slice(0, visibleLimit(isPhone));
   const hiddenCount = filtered.length - visible.length;
   const shotProject = projects.find((p) => p.screenshot);
 
