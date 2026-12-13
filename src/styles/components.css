@@ -437,14 +437,6 @@ a:hover > .frame img {
   object-fit: contain;
 }
 
-.card__panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--p-surface);
-  aspect-ratio: 16 / 9;
-}
-
 .card__panel-lang {
   font-family: var(--font-mono);
   font-size: 1.1rem;
@@ -458,13 +450,6 @@ a:hover > .frame img {
   flex: 1;
   padding: var(--s-5);
   min-width: 0;
-}
-
-.card__meta-top {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  margin-bottom: var(--s-3);
 }
 
 .card__category {
@@ -481,6 +466,7 @@ a:hover > .frame img {
   border: 1px solid var(--p-accent);
   border-radius: 999px;
   padding: 2px var(--s-3);
+  margin-left: var(--s-2);
   color: var(--p-accent);
 }
 
@@ -675,19 +661,6 @@ a:hover > .frame img {
   display: inline-block;
   vertical-align: -3px;
   margin-right: var(--s-2);
-}
-
-.hire-icons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  margin: var(--s-7) 0 0;
-  grid-column: 1 / -1;
-}
-
-.hire-icons img {
-  margin-right: 0;
 }
 
 /* Footer */

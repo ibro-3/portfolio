@@ -13,6 +13,13 @@ describe("Header", () => {
     expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("closes the menu when the primary action is taken", () => {
+    render(<Header />);
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    fireEvent.click(screen.getByRole("link", { name: "Contact Me" }));
+    expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("points every in-page nav link at an element that exists", () => {
     render(<App />);
     for (const link of screen.getAllByRole("link")) {

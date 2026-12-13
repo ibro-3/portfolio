@@ -14,6 +14,7 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "Expressive Profile" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "NowPill" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Yellow Djibouti" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Approach" })).toBeInTheDocument();
   });
 
   it("lists real projects from the synced GitHub data", () => {

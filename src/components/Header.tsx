@@ -51,7 +51,7 @@ export function Header() {
           ))}
           <a href={GITHUB.href}>{GITHUB.label}</a>
         </nav>
-        <a className="btn btn--primary nav__cta" href="#hire">
+        <a className="btn btn--primary nav__cta" href="#hire" onClick={() => setOpen(false)}>
           Contact Me
         </a>
         <button

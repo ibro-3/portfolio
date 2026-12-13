@@ -100,9 +100,11 @@ describe("ProjectGrid", () => {
 
   it("still shows a project that only a filter can reach", () => {
     render(<ProjectGrid projects={many} />);
+    // Repo 2 sorts below the visible cap, so only the filter can reach it.
+    expect(screen.queryByRole("heading", { name: "Repo 2" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Flutter/ }));
-    fireEvent.change(screen.getByLabelText("Search Projects"), { target: { value: "Repo 15" } });
-    expect(screen.getByRole("heading", { name: "Repo 15" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Search Projects"), { target: { value: "Repo 2" } });
+    expect(screen.getByRole("heading", { name: "Repo 2" })).toBeInTheDocument();
   });
 
   it("never shows the same screenshot twice in the section", () => {
