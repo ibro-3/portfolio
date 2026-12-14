@@ -1044,11 +1044,12 @@ a:hover > .frame img {
   }
 }
 
-/* The phone frames grow into the column the split gives them (the band stays
-   one screen). */
+/* The phone frames grow into the column the split gives them, bounded by what
+   the band can hold on a short viewport (its top padding and the 48px the
+   section needs under its content). */
 @media (min-width: 641px) {
   #mobile .frame--phone img {
-    height: 600px;
+    height: min(600px, calc(100svh - 114px));
   }
 }
 
@@ -1057,6 +1058,23 @@ a:hover > .frame img {
 @media (min-width: 1280px) {
   #directory .frame--wide img {
     height: 460px;
+  }
+
+  /* The directory's features go two-up so the band fills like its neighbours
+     (its items carry longer text than the generator's). */
+  #directory .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The two gaps around #directory share one sum; splitting it evenly keeps
+     each within a quarter of the others (the bands' own padding, SR-3). 40
+     keeps the h2 clear of the ground change (flush reads 32). */
+  #directory {
+    padding-top: calc(var(--s-6) + var(--s-2));
+  }
+
+  #projects {
+    padding-top: var(--s-6);
   }
 }
 
@@ -1102,15 +1120,30 @@ a:hover > .frame img {
   }
 }
 
-/* Narrow phones (320): the stacked content runs past its screens, so a band
-   grows with what it holds rather than overlapping the next one. The judged
-   widths keep the exact box. */
-@media (max-width: 359px) {
+/* Narrow or short phones (360-640 wide and under 840 tall, 380 and under up
+   to 900): the stacked content runs past its screens, so a band grows with
+   what it holds rather than overlapping the next one, and the phone groups
+   flow as one column instead of forcing a second tile. At 390x844 and up the
+   content fits and every band is its exact screens. */
+@media (max-width: 359px), (max-width: 380px) and (max-height: 900px), (max-width: 640px) and (max-height: 840px) {
   .hero,
   .statement,
   .section,
   .footer {
     height: auto;
     min-height: calc(var(--h, 1) * 100svh);
+  }
+
+  #hire .split {
+    display: block;
+  }
+
+  #hire .hire__form {
+    padding-top: 0;
+  }
+
+  .footer > .wrap {
+    display: flex;
+    flex-direction: column;
   }
 }

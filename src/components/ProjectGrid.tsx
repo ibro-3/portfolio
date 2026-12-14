@@ -7,7 +7,7 @@ import { ProjectCard } from "./ProjectCard";
 export const MAX_VISIBLE_PROJECTS = 10;
 /** Two cards share a tablet row, so the index keeps four full rows there. */
 export const TABLET_MAX_VISIBLE_PROJECTS = 8;
-/** A phone column holds one card per row, so the index keeps half of them and links the rest. */
+/** A phone column holds one card per row, so the index keeps four and links the rest. */
 export const PHONE_MAX_VISIBLE_PROJECTS = 4;
 
 export function visibleLimit(isPhone: boolean, isTablet = false): number {
