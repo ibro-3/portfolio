@@ -294,6 +294,20 @@ a:hover > .frame img {
   object-position: top center;
 }
 
+/* Two phone screens side by side, each about half the row. */
+.phone-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.phone-row .frame--phone {
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
+}
+
 .frame--wide img {
   height: 400px;
   object-fit: cover;
@@ -393,6 +407,7 @@ a:hover > .frame img {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--s-4);
 }
 
@@ -401,7 +416,6 @@ a:hover > .frame img {
 }
 
 .card {
-  height: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -409,8 +423,6 @@ a:hover > .frame img {
   border-radius: var(--radius);
   background: #fff;
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
   box-shadow: 6px 6px 14px var(--neu-shadow), -6px -6px 14px var(--neu-light);
   transition: transform 160ms ease-out, box-shadow 160ms ease-out;
 }
@@ -488,24 +500,15 @@ a:hover > .frame img {
   overflow-wrap: break-word;
 }
 
-.card__desc-clip {
-  overflow: hidden;
-}
-
 .card__desc {
   color: var(--p-muted);
   overflow-wrap: break-word;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
   margin: 0;
 }
 
 .card--row {
   flex-direction: row;
   align-items: stretch;
-  contain-intrinsic-size: auto 180px;
 }
 
 .card--row .card__body {
@@ -927,11 +930,6 @@ a:hover > .frame img {
 
   .card__tags {
     display: none;
-  }
-
-  .card__desc {
-    -webkit-line-clamp: none;
-    display: block;
   }
 
   .filters__search input {

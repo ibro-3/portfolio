@@ -131,17 +131,29 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
             </p>
           </div>
           {nowpill?.screenshot ? (
-            <figure className="frame frame--phone">
-              <img
-                src={nowpill.screenshot.src}
-                srcSet={nowpill.screenshot.srcSet}
-                sizes={nowpill.screenshot.sizes}
-                width={nowpill.screenshot.width}
-                height={nowpill.screenshot.height}
-                alt={nowpill.screenshot.alt}
-                loading="lazy"
-              />
-            </figure>
+            <div className="phone-row">
+              <figure className="frame frame--phone">
+                <img
+                  src={nowpill.screenshot.src}
+                  srcSet={nowpill.screenshot.srcSet}
+                  sizes={nowpill.screenshot.sizes}
+                  width={nowpill.screenshot.width}
+                  height={nowpill.screenshot.height}
+                  alt={nowpill.screenshot.alt}
+                  loading="lazy"
+                />
+              </figure>
+              <figure className="frame frame--phone">
+                <img
+                  src="./img/nowpill-store-today.png"
+                  sizes="(max-width: 640px) calc((100vw - 48px) / 2), 260px"
+                  width={1080}
+                  height={2160}
+                  alt="NowPill today screen with tasks and habits"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
           ) : (
             <StackPanel tags={nowpill?.tags ?? NOWPILL_FALLBACK.tags} />
           )}

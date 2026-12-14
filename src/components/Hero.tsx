@@ -24,7 +24,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
             <img
               src="./img/m3-editor.png"
               srcSet="./img/m3-editor-720.jpg 720w, ./img/m3-editor.png 1440w"
-              sizes="(max-width: 820px) 342px, 588px"
+              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc(100vw - 128px), 588px"
               width={1440}
               height={788}
               alt="The Expressive Profile editor with a live GitHub profile preview"

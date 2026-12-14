@@ -33,8 +33,12 @@ describe("shipped CSS guards (Web Interface Guidelines)", () => {
     expect(css).not.toMatch(/\.btn--secondary/);
   });
 
-  it("clamps card descriptions so rows stay short", () => {
-    expect(css).toMatch(/\.card__desc\s*\{[^}]*-webkit-line-clamp:\s*2/);
+  it("keeps card descriptions whole - no line clamp", () => {
+    expect(css).not.toMatch(/\.card__desc[^{]*\{[^}]*line-clamp/);
+  });
+
+  it("does not virtualize the short project index", () => {
+    expect(css).not.toMatch(/\.card\s*\{[^}]*content-visibility/);
   });
 
   const media820 = (css.split("@media (max-width: 820px)")[1] ?? "").split("@media")[0];

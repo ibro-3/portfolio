@@ -28,7 +28,10 @@ export function ProjectCard({
           <img
             src={project.screenshot.src}
             srcSet={project.screenshot.srcSet}
-            sizes={project.screenshot.sizes ?? "(max-width: 820px) 342px, 576px"}
+            sizes={
+              project.screenshot.sizes ??
+              "(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc((100vw - 144px) / 2), 576px"
+            }
             width={project.screenshot.width}
             height={project.screenshot.height}
             alt={project.screenshot.alt}
@@ -54,9 +57,7 @@ export function ProjectCard({
           {project.badge ? <span className="card__badge">{project.badge}</span> : null}
         </p>
         <h3 className="card__title">{project.title}</h3>
-        <div className="card__desc-clip">
-          <p className="card__desc">{project.description}</p>
-        </div>
+        <p className="card__desc">{project.description}</p>
         <ul className="card__tags">
           {project.tags.slice(0, 3).map((tag) => (
             <li key={tag}>{tag}</li>
