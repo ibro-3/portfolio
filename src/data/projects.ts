@@ -61,9 +61,9 @@ export const PROJECTS: Project[] = generatedJson as Project[];
 export const CATEGORY_FILTERS: { id: Category | "all"; label: string }[] = [
   { id: "all", label: "All" },
   { id: "flutter", label: "Flutter" },
-  { id: "react-web", label: "React & Web" },
-  { id: "python-ml", label: "Python & ML" },
-  { id: "rust-desktop", label: "Rust & Desktop" },
+  { id: "react-web", label: "React" },
+  { id: "python-ml", label: "Python" },
+  { id: "rust-desktop", label: "Rust" },
 ];
 
 export function filterProjects(

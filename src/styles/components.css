@@ -44,7 +44,13 @@
 }
 
 .link:hover {
+  color: var(--p-inv-surface);
   text-decoration-thickness: 2px;
+}
+
+/* The mail link sits on the dark footer ground: keep it light on hover. */
+.footer .link:hover {
+  color: var(--p-inv-ink);
 }
 
 .link:focus-visible {
@@ -140,6 +146,13 @@
   border: 1px solid var(--p-surface);
   border-radius: var(--radius);
   cursor: pointer;
+}
+
+/* The hero carries the primary action on desktop; the menu holds it on phones. */
+@media (min-width: 821px) {
+  .nav__links .nav__cta {
+    display: none;
+  }
 }
 
 /* Hero */
@@ -471,7 +484,6 @@ a:hover > .frame img {
 }
 
 .card__title {
-  font-size: 1.3rem;
   margin-bottom: var(--s-2);
   overflow-wrap: break-word;
 }
@@ -667,7 +679,7 @@ a:hover > .frame img {
 .footer {
   background: var(--p-inv-bg);
   color: var(--p-inv-ink);
-  padding: var(--s-5) 0;
+  padding: var(--s-7) 0;
   padding-bottom: calc(var(--s-8) + var(--s-2) + env(safe-area-inset-bottom));
   height: auto;
   min-height: calc(var(--h, 1) * 100svh);
@@ -686,12 +698,25 @@ a:hover > .frame img {
 }
 
 .footer__call {
-  max-width: 720px;
+  max-width: 900px;
   margin-bottom: var(--s-4);
+}
+
+.footer__call h2 {
+  margin-bottom: var(--s-3);
+}
+
+.footer__call .t-lead {
+  font-size: 1.35rem;
+}
+
+.footer__call .btn {
+  margin-top: var(--s-2);
 }
 
 .footer__mail {
   margin: var(--s-3) 0 0;
+  font-size: 1.05rem;
   color: var(--p-inv-muted);
 }
 
@@ -734,6 +759,11 @@ a:hover > .frame img {
   min-height: 44px;
 }
 
+/* The short "X" label is still a 44px tap target. */
+.footer ul a {
+  min-width: 44px;
+}
+
 .footer a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -748,6 +778,37 @@ a:hover > .frame img {
   color: var(--p-inv-muted);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Ruling: on wide screens the footer splits into the call and the link block
+   side by side to close the empty area the stacked composition leaves
+   (layout-v4 prefers stacked; the checker is the gate). */
+@media (min-width: 1024px) {
+  .footer > .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
+    align-items: stretch;
+  }
+
+  .footer__call {
+    margin-bottom: 0;
+  }
+
+  .footer__end {
+    min-width: 0;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-6);
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .footer__legal {
+    margin-top: auto;
+  }
 }
 
 /* Responsive */
@@ -813,6 +874,10 @@ a:hover > .frame img {
     padding: var(--s-3) 0;
   }
 
+  .nav__links .nav__cta {
+    margin-top: var(--s-3);
+  }
+
   .section-head--split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -820,10 +885,6 @@ a:hover > .frame img {
   .section-head--split > div,
   .section-head--split > .frame {
     grid-column: auto;
-  }
-
-  .footer {
-    padding-top: var(--s-4);
   }
 
   .footer__grid {
