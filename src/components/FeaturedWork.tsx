@@ -52,11 +52,11 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <section className="section section--screen" id="work" aria-labelledby="work-h">
+      <section className="section" id="work" aria-labelledby="work-h">
         <div className="wrap">
           <div className="split">
             <h2 id="work-h" className="split__title">
-              A GitHub Profile Generator in Material 3
+              Expressive Profile
             </h2>
             <div>
               <p className="t-lead">{generator?.description ?? GENERATOR_FALLBACK.description}</p>
@@ -113,10 +113,10 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
         </div>
       </section>
 
-      <section className="section section--alt section--screen" id="mobile" aria-labelledby="mobile-h">
+      <section className="section section--alt" id="mobile" aria-labelledby="mobile-h">
         <div className="wrap split split--top">
           <div>
-            <h2 id="mobile-h">An Offline Habit Tracker in Flutter</h2>
+            <h2 id="mobile-h">NowPill</h2>
             <p className="t-lead">{nowpill?.description ?? NOWPILL_FALLBACK.description}</p>
             <p>
               <a
@@ -131,30 +131,42 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
             </p>
           </div>
           {nowpill?.screenshot ? (
-            <figure className="frame frame--phone">
-              <img
-                src={nowpill.screenshot.src}
-                srcSet={nowpill.screenshot.srcSet}
-                sizes={nowpill.screenshot.sizes}
-                width={nowpill.screenshot.width}
-                height={nowpill.screenshot.height}
-                alt={nowpill.screenshot.alt}
-                loading="lazy"
-              />
-            </figure>
+            <div className="phone-row">
+              <figure className="frame frame--phone">
+                <img
+                  src={nowpill.screenshot.src}
+                  srcSet={nowpill.screenshot.srcSet}
+                  sizes={nowpill.screenshot.sizes}
+                  width={nowpill.screenshot.width}
+                  height={nowpill.screenshot.height}
+                  alt={nowpill.screenshot.alt}
+                  loading="lazy"
+                />
+              </figure>
+              <figure className="frame frame--phone">
+                <img
+                  src="./img/nowpill-store-today.png"
+                  sizes="(max-width: 640px) calc((100vw - 48px) / 2), 260px"
+                  width={1080}
+                  height={2160}
+                  alt="NowPill today screen with tasks and habits"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
           ) : (
             <StackPanel tags={nowpill?.tags ?? NOWPILL_FALLBACK.tags} />
           )}
         </div>
       </section>
 
-      <section className="section section--screen" id="directory" aria-labelledby="directory-h">
+      <section className="section" id="directory" aria-labelledby="directory-h">
         <div className="wrap">
           <div className="split split--top">
             <div>
-              <h2 id="directory-h">Yellow Djibouti: Local Services Directory in Next.js</h2>
+              <h2 id="directory-h">Yellow Djibouti</h2>
               <p className="t-lead">{directory?.description ?? DIRECTORY_FALLBACK.description}</p>
-              <p>
+              <p className="link-row">
                 <a
                   className="link"
                   href={directory?.homepageUrl ?? DIRECTORY_FALLBACK.homepageUrl}
@@ -164,7 +176,9 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
                 >
                   Open the Directory
                 </a>{" "}
-                ·{" "}
+                <span aria-hidden="true" className="link-sep">
+                  ·
+                </span>{" "}
                 <a
                   className="link"
                   href={directory?.url ?? DIRECTORY_FALLBACK.url}

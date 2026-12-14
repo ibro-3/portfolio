@@ -35,6 +35,14 @@ describe("ContactForm", () => {
     expect(document.activeElement).toBe(screen.getByLabelText("Name"));
   });
 
+  it("focuses the select when it is the first invalid field", () => {
+    const { container } = render(<ContactForm />);
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+    fireEvent.submit(container.querySelector("form")!);
+    expect(document.activeElement).toBe(screen.getByLabelText("Contacting About"));
+  });
+
   it("builds a mailto link with subject and body on valid submit", () => {
     let clickedHref = "";
     const clickSpy = vi

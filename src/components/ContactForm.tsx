@@ -60,10 +60,10 @@ export function ContactForm() {
   const describedBy = (key: FieldKey) => (errors[key] ? `field-${key}-error` : undefined);
 
   return (
-    <section className="section section--alt section--screen" id="hire" aria-labelledby="hire-h">
+    <section className="section section--alt" id="hire" aria-labelledby="hire-h">
       <div className="wrap split split--top">
         <div>
-          <h2 id="hire-h">Contact Message</h2>
+          <h2 id="hire-h">Send a Message</h2>
           <p className="t-lead">
             Tell me about a role or a project. The form opens your email app with the message ready to send.
           </p>
@@ -75,31 +75,10 @@ export function ContactForm() {
                 {CONTACT_EMAIL}
               </a>
             </p>
-            <p>
-              <a className="link" href="https://github.com/ibro-3" target="_blank" rel="noreferrer">
-                <img src="./icons/github.svg" width="20" height="20" alt="" aria-hidden="true" loading="lazy" />
-                GitHub Profile
-              </a>
-            </p>
-            <p>
-              <a
-                className="link"
-                href="https://linkedin.com/in/ibro-3"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn Profile
-              </a>
-            </p>
-            <p>
-              <a className="link" href="https://x.com/ibro_3" target="_blank" rel="noreferrer">
-                X Profile
-              </a>
-            </p>
           </div>
         </div>
 
-        <form className="form" onSubmit={handleSubmit} noValidate>
+        <form className="form hire__form" onSubmit={handleSubmit} noValidate>
           <div className="field">
             <label htmlFor="field-name">Name</label>
             <input
@@ -187,18 +166,6 @@ export function ContactForm() {
           </p>
           <p className="t-small">The message opens in your email app; nothing is sent from this page.</p>
         </form>
-        <figure
-          className="hire-icons"
-          role="img"
-          aria-label="Tools I use: React, Django, Docker, GitHub, Vitest, Storybook"
-        >
-          <img src="./icons/react.svg" width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-          <img src="./icons/django.svg" width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-          <img src="./icons/docker.svg" width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-          <img src="./icons/github.svg" width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-          <img src="./icons/vitest.svg" width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-          <img src="./icons/storybook.svg" width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-        </figure>
       </div>
     </section>
   );

@@ -1,8 +1,47 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CATEGORY_FILTERS, filterProjects, type Category, type Project } from "../data/projects";
 import { formatNumber } from "../lib/format";
 import { useQueryParam } from "../lib/useQueryParam";
 import { ProjectCard } from "./ProjectCard";
+
+export const MAX_VISIBLE_PROJECTS = 10;
+/** Two cards share a tablet row, so the index keeps four full rows there. */
+export const TABLET_MAX_VISIBLE_PROJECTS = 8;
+/** A phone column holds one card per row, so the index keeps four and links the rest. */
+export const PHONE_MAX_VISIBLE_PROJECTS = 4;
+
+export function visibleLimit(isPhone: boolean, isTablet = false): number {
+  if (isPhone) return PHONE_MAX_VISIBLE_PROJECTS;
+  return isTablet ? TABLET_MAX_VISIBLE_PROJECTS : MAX_VISIBLE_PROJECTS;
+}
+
+const PHONE_QUERY = "(max-width: 640px)";
+const TABLET_QUERY = "(max-width: 1024px)";
+/** A short screen cannot hold ten cards in two screens either. */
+const SHORT_QUERY = "(max-height: 880px)";
+
+function useVisibleLimit(): number {
+  const read = () => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return MAX_VISIBLE_PROJECTS;
+    }
+    const matches = (q: string) => window.matchMedia(q).matches;
+    return visibleLimit(matches(PHONE_QUERY), matches(TABLET_QUERY) || matches(SHORT_QUERY));
+  };
+  const [limit, setLimit] = useState(read);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const lists = [PHONE_QUERY, TABLET_QUERY, SHORT_QUERY].map((q) => window.matchMedia(q));
+    const onChange = () => setLimit(read());
+    for (const list of lists) list.addEventListener("change", onChange);
+    return () => {
+      for (const list of lists) list.removeEventListener("change", onChange);
+    };
+  }, []);
+
+  return limit;
+}
 
 function isCategory(value: string): value is Category {
   return CATEGORY_FILTERS.some((c) => c.id === value);
@@ -19,10 +58,20 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     return map;
   }, [projects]);
 
-  const filtered = useMemo(
-    () => filterProjects(projects, { category, query }),
-    [projects, category, query],
+  const sorted = useMemo(
+    () => [...projects].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    [projects],
   );
+
+  const filtered = useMemo(
+    () => filterProjects(sorted, { category, query }),
+    [sorted, category, query],
+  );
+
+  const limit = useVisibleLimit();
+  const visible = filtered.slice(0, limit);
+  const hiddenCount = filtered.length - visible.length;
+  const shotProject = projects.find((p) => p.screenshot);
 
   const clearFilters = () => {
     setCategoryParam("all");
@@ -32,9 +81,22 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <section className="section" id="projects" aria-labelledby="projects-h">
       <div className="wrap">
-        <div className="section-head">
-          <h2 id="projects-h">GitHub Repository Index</h2>
-          <p className="t-lead">Every public repository, synced from GitHub weekly.</p>
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="projects-h">Projects</h2>
+            <p className="t-lead">Every public repository, synced from GitHub weekly.</p>
+          </div>
+          {shotProject?.screenshot ? (
+            <figure className="frame frame--phone">
+              <img
+                src={shotProject.screenshot.src}
+                width={shotProject.screenshot.width}
+                height={shotProject.screenshot.height}
+                alt={shotProject.screenshot.alt}
+                loading="lazy"
+              />
+            </figure>
+          ) : null}
         </div>
 
         <div className="filters">
@@ -74,11 +136,20 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
           {formatNumber(filtered.length)} {filtered.length === 1 ? "project" : "projects"}
         </p>
 
-        {filtered.length > 0 ? (
+        {hiddenCount > 0 ? (
+          <p className="index-note">
+            Showing {formatNumber(visible.length)} of {formatNumber(filtered.length)}.{" "}
+            <a className="link" href="https://github.com/ibro-3" target="_blank" rel="noreferrer">
+              See all {formatNumber(filtered.length)} repositories on GitHub
+            </a>
+          </p>
+        ) : null}
+
+        {visible.length > 0 ? (
           <ul className="project-grid" role="list">
-            {filtered.map((project) => (
+            {visible.map((project) => (
               <li key={project.id}>
-                <ProjectCard project={project} />
+                <ProjectCard project={project} showScreenshot={project.id !== shotProject?.id} />
               </li>
             ))}
           </ul>

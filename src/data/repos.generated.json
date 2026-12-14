@@ -22,7 +22,7 @@
       "height": 900,
       "alt": "Yellow Djibouti homepage with a business search box and category tiles",
       "srcSet": "./img/ydj2-home-720.jpg 720w, ./img/ydj2-home-1440.jpg 1440w",
-      "sizes": "(max-width: 820px) 342px, 588px"
+      "sizes": "(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc(100vw - 128px), 588px"
     }
   },
   {
@@ -49,7 +49,7 @@
       "height": 2160,
       "alt": "NowPill habits screen with a progress ring and daily habit rows",
       "srcSet": "./img/nowpill-store-habits-540.jpg 540w, ./img/nowpill-store-habits.png 1080w",
-      "sizes": "(max-width: 820px) 342px, 400px"
+      "sizes": "(max-width: 640px) calc(100vw - 32px), 400px"
     }
   },
   {
@@ -118,7 +118,7 @@
       "height": 789,
       "alt": "Project cards generated from pinned repositories in Expressive Profile",
       "srcSet": "./img/m3-projects-720.jpg 720w, ./img/m3-projects.png 1440w",
-      "sizes": "(max-width: 820px) 342px, 1152px"
+      "sizes": "(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc(100vw - 128px), 1152px"
     }
   },
   {

@@ -30,12 +30,12 @@ export function Approach() {
   }, []);
 
   return (
-    <section className="section statement" id="about" data-moment="word-highlight" aria-label="Approach">
+    <section className="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
       <div className="wrap">
-        <p className="t-label">Approach</p>
+        <h2 className="t-label" id="about-h">Approach</h2>
         <p className="statement__text mo-wh__text">
-          I build the client, the API and the database: Flutter apps, React interfaces and Django
-          services, from a LAN file-sharing tool to a <strong>full-stack CRM</strong>.
+          Small releases, tested at every layer: a Flutter app and its Dart core, a React screen and
+          its Vitest suite, a Django API and its migrations - <strong>shipped in Docker</strong>.
         </p>
         <ul
           className="statement__icons"

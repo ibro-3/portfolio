@@ -6,17 +6,16 @@ export function Hero({ repoCount }: { repoCount: number }) {
       <div className="wrap">
         <div className="hero__grid hero-text">
           <div className="hero__text">
-            <h1 id="hero-h">Software engineer for hire</h1>
+            <h1 id="hero-h">Ibrahim: software engineer for hire</h1>
             <p className="hero__lead">
-              I’m Ibrahim. I build Flutter apps, React interfaces and Django services, from a LAN
-              file-sharing app to a full-stack CRM. {formatNumber(repoCount)} public repositories are
-              on GitHub.
+              I’m Ibrahim. I build Flutter apps, React interfaces and Django services, and{" "}
+              {formatNumber(repoCount)} public repositories are on GitHub.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href="#hire">
                 Contact Me
               </a>
-              <a className="btn btn--secondary" href="#work">
+              <a className="link" href="#work">
                 See the Work
               </a>
             </div>
@@ -25,7 +24,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
             <img
               src="./img/m3-editor.png"
               srcSet="./img/m3-editor-720.jpg 720w, ./img/m3-editor.png 1440w"
-              sizes="(max-width: 820px) 342px, 588px"
+              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc(100vw - 128px), 588px"
               width={1440}
               height={788}
               alt="The Expressive Profile editor with a live GitHub profile preview"

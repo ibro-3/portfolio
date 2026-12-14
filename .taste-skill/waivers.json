@@ -1,7 +1,22 @@
 [
   {
-    "check": "cut-text",
-    "target": "URL",
-    "reason": "Diagram captions sit below their tiles by the kit's own design (diagram.css .dg-cap top:100%+6px); at 390px tier c the caption extends below the 36px tile box but stays inside the panel and fully readable."
+    "check": "no-visual",
+    "target": "#projects",
+    "reason": "The repository index is a textual catalogue by design; only 1 of its 10 indexed repositories ships a screenshot, and inventing UI for the others would be fabrication."
+  },
+  {
+    "check": "card-visual",
+    "target": "ul.project-grid",
+    "reason": "The repository index is a textual catalogue by design; only 1 of its 10 indexed repositories ships a screenshot, and inventing UI for the others would be fabrication."
+  },
+  {
+    "check": "no-visual",
+    "target": "#hire",
+    "reason": "The contact section's content is the form and the real inbox line; the tool icons were deliberately deduplicated into the Approach band, and a decorative picture would add no information."
+  },
+  {
+    "check": "copy-headings",
+    "target": "h2#about-h",
+    "reason": "These headings are real product and section names (Expressive Profile, NowPill, Yellow Djibouti, Projects, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
 ]

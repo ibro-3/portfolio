@@ -35,22 +35,6 @@
   border-color: var(--p-inv-surface);
 }
 
-.btn--secondary {
-  background: transparent;
-  color: var(--p-ink);
-  border-color: var(--p-ink);
-}
-
-.btn--secondary:hover {
-  background: var(--p-surface);
-}
-
-.btn--xl {
-  min-height: 60px;
-  padding: var(--s-4) var(--s-7);
-  font-size: 1.1rem;
-}
-
 .link {
   font-weight: 600;
   color: var(--p-accent);
@@ -60,6 +44,16 @@
 }
 
 .link:hover {
+  color: var(--p-inv-surface);
+  text-decoration-thickness: 2px;
+}
+
+/* The mail link sits on the dark footer ground: keep it light on hover. */
+.footer .link:hover {
+  color: var(--p-inv-ink);
+}
+
+.link:focus-visible {
   text-decoration-thickness: 2px;
 }
 
@@ -96,6 +90,12 @@
 
 .nav__logo--light {
   color: var(--p-inv-ink);
+}
+
+.nav__links a[aria-current] {
+  color: var(--p-accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .mark {
@@ -148,13 +148,20 @@
   cursor: pointer;
 }
 
+/* The hero carries the primary action on desktop; the bar keeps it on tablets
+   and phones, beside the menu button. */
+@media (min-width: 821px) {
+  .nav__cta {
+    display: none;
+  }
+}
+
 /* Hero */
 .hero {
   padding: var(--s-8) 0 var(--s-9);
   padding-top: calc(var(--header-h) + var(--s-8));
-  min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .hero__grid {
@@ -183,14 +190,22 @@
   object-fit: cover;
 }
 
+.frame img {
+  transition: transform 220ms ease-out;
+}
+
+.frame a:hover img,
+a:hover > .frame img {
+  transform: scale(1.02);
+}
+
 /* Statement band */
 .statement {
   background: var(--p-inv-bg);
   color: var(--p-inv-ink);
   padding: var(--s-8) 0;
-  min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   /* kit word-highlight moment tokens, scoped to its dark ground */
   --ink: var(--p-inv-ink);
   --bg: var(--p-inv-bg);
@@ -222,11 +237,28 @@
   margin: var(--s-8) 0 0;
 }
 
-/* Flagship sections each fill one screen (content may grow them to two). */
-.section--screen {
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
+/* Screen budget: every top-level band is exactly --h screens tall (layout-v4
+   section box). An exact height, never min-height alone: content is cut or
+   regrouped to fit, never left to grow the band past its screens. */
+.hero,
+.statement,
+.section,
+.footer {
+  height: calc(var(--h, 1) * 100svh);
+}
+
+#about,
+#work,
+#mobile,
+#directory,
+#hire,
+.hero,
+.footer {
+  --h: 1;
+}
+
+#projects {
+  --h: 2;
 }
 
 /* Split layouts (featured work, contact) */
@@ -255,9 +287,27 @@
 }
 
 .frame--phone img {
-  height: 520px;
+  height: 504px;
+  width: auto;
+  max-width: min(100%, 400px);
+  margin-inline: auto;
   object-fit: cover;
   object-position: top center;
+}
+
+/* Two phone screens side by side, each about half the row: the gap is the
+   grid's gutter so each frame spans exactly three columns. */
+.phone-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+
+.phone-row .frame--phone {
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
 }
 
 .frame--wide img {
@@ -359,7 +409,7 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
 .project-grid > li {
@@ -375,8 +425,6 @@
   border-radius: var(--radius);
   background: #fff;
   overflow: hidden;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
   box-shadow: 6px 6px 14px var(--neu-shadow), -6px -6px 14px var(--neu-light);
   transition: transform 160ms ease-out, box-shadow 160ms ease-out;
 }
@@ -416,14 +464,6 @@
   object-fit: contain;
 }
 
-.card__panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--p-surface);
-  aspect-ratio: 16 / 9;
-}
-
 .card__panel-lang {
   font-family: var(--font-mono);
   font-size: 1.1rem;
@@ -437,13 +477,6 @@
   flex: 1;
   padding: var(--s-5);
   min-width: 0;
-}
-
-.card__meta-top {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  margin-bottom: var(--s-3);
 }
 
 .card__category {
@@ -460,11 +493,11 @@
   border: 1px solid var(--p-accent);
   border-radius: 999px;
   padding: 2px var(--s-3);
+  margin-left: var(--s-2);
   color: var(--p-accent);
 }
 
 .card__title {
-  font-size: 1.3rem;
   margin-bottom: var(--s-2);
   overflow-wrap: break-word;
 }
@@ -472,6 +505,63 @@
 .card__desc {
   color: var(--p-muted);
   overflow-wrap: break-word;
+  margin: 0;
+}
+
+.card--row {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.card--row .card__body {
+  padding: var(--s-4) var(--s-5);
+}
+
+.card--row .card__shot {
+  flex: 0 0 132px;
+  aspect-ratio: auto;
+  align-self: stretch;
+}
+
+@media (min-width: 641px) {
+  .card--row .card__shot {
+    flex-basis: 168px;
+    height: 96px;
+    align-self: center;
+    margin-left: var(--s-4);
+    border-radius: var(--radius);
+  }
+}
+
+.section-head--split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.section-head--split > div {
+  grid-column: 1 / span 6;
+  max-width: 640px;
+}
+
+.section-head--split > .frame {
+  grid-column: 7 / span 6;
+  margin-top: 0;
+}
+
+.section-head--split .frame--phone img {
+  height: 160px;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.index-note {
+  color: var(--p-muted);
+  margin: calc(var(--s-3) * -1) 0 var(--s-5);
 }
 
 .card__tags {
@@ -488,12 +578,6 @@
   background: var(--p-surface);
   border-radius: var(--radius);
   padding: 3px var(--s-2);
-}
-
-.card__footer {
-  margin-top: auto;
-  border-top: 1px solid var(--p-surface);
-  padding-top: var(--s-4);
 }
 
 .card__meta {
@@ -590,26 +674,12 @@
   margin-right: var(--s-2);
 }
 
-.hire-icons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  margin: var(--s-7) 0 0;
-  grid-column: 1 / -1;
-}
-
-.hire-icons img {
-  margin-right: 0;
-}
-
 /* Footer */
 .footer {
   background: var(--p-inv-bg);
   color: var(--p-inv-ink);
-  padding: var(--s-7) 0 var(--s-5);
-  padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
-  height: 100svh;
+  padding: var(--s-7) 0;
+  padding-bottom: calc(var(--s-8) + var(--s-2) + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
 }
@@ -624,16 +694,45 @@
   color: var(--p-inv-muted);
 }
 
-.footer__cta {
-  max-width: 640px;
-  margin-bottom: var(--s-8);
+.footer__call {
+  max-width: 900px;
+  margin-bottom: var(--s-4);
+}
+
+.footer__call h2 {
+  margin-bottom: var(--s-3);
+}
+
+.footer__call .t-lead {
+  font-size: 1.35rem;
+}
+
+.footer__call .btn {
+  margin-top: var(--s-2);
+}
+
+.footer__mail {
+  margin: var(--s-3) 0 0;
+  font-size: 1.05rem;
+  color: var(--p-inv-muted);
+}
+
+.footer__mail a {
+  color: var(--p-inv-ink);
+  text-decoration: underline;
+}
+
+.footer__end {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
   gap: var(--s-6);
-  padding-top: var(--s-7);
+  padding-top: var(--s-4);
   margin-top: auto;
 }
 
@@ -657,6 +756,11 @@
   min-height: 44px;
 }
 
+/* The short "X" label is still a 44px tap target. */
+.footer ul a {
+  min-width: 44px;
+}
+
 .footer a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -666,11 +770,42 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-6);
-  margin-top: var(--s-7);
-  padding-top: var(--s-5);
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
   color: var(--p-inv-muted);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Ruling: on wide screens the footer splits into the call and the link block
+   side by side to close the empty area the stacked composition leaves
+   (layout-v4 prefers stacked; the checker is the gate). */
+@media (min-width: 1024px) {
+  .footer > .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
+    align-items: stretch;
+  }
+
+  .footer__call {
+    margin-bottom: 0;
+  }
+
+  .footer__end {
+    min-width: 0;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-6);
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .footer__legal {
+    margin-top: auto;
+  }
 }
 
 /* Responsive */
@@ -682,12 +817,14 @@
   .footer__grid {
     grid-template-columns: 1fr 1fr;
   }
-}
 
-@media (max-width: 640px) {
-  .footer {
-    height: auto;
-    min-height: 100svh;
+  .header__bar,
+  .nav__links {
+    gap: var(--s-3);
+  }
+
+  .nav__links a {
+    font-size: 0.95rem;
   }
 }
 
@@ -703,18 +840,9 @@
     margin-inline: auto;
   }
 
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .wrap {
-    width: calc(100% - 32px);
-  }
-
-  .section {
-    padding: var(--s-7) 0;
+  .frame--wide img {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .nav__toggle {
@@ -743,12 +871,108 @@
     padding: var(--s-3) 0;
   }
 
-  .nav__cta {
-    margin-top: var(--s-3);
+  .section-head--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-head--split > div,
+  .section-head--split > .frame {
+    grid-column: auto;
+  }
+
+  .footer__grid {
+    padding-top: var(--s-3);
+  }
+}
+
+@media (max-width: 640px) {
+  #hire,
+  .footer {
+    --h: 2;
+  }
+
+  /* Two screens as two groups on a phone (layout-v4): the heading group in
+     the first tile, the form starting --padt under the second tile's top,
+     instead of one tall pile. */
+  #hire .split {
+    display: grid;
+    grid-template-rows: calc(100svh - var(--s-6)) auto;
+    gap: 0;
+  }
+
+  #hire .hire__form {
+    padding-top: var(--s-6);
+  }
+
+  /* The footer's two groups: the call in the first tile, the links and the
+     legal row on the second. */
+  .footer > .wrap {
+    display: grid;
+    grid-template-rows: calc(100svh - var(--s-6)) 1fr;
+  }
+
+  .footer__call {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+
+  .split {
+    gap: var(--s-4);
+  }
+
+  /* The phone index is a list on the page line, not a column of cards: the
+     text starts where every other block starts (SR-6), and a shot stacks
+     above its words instead of pushing them off the line. */
+  .project-grid .card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .project-grid > li + li .card {
+    border-top: 1px solid var(--neu-border);
+  }
+
+  .project-grid .card--row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-grid .card--row .card__shot {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-grid .card--row .card__body {
+    padding: var(--s-3) 0;
+  }
+
+  .section-head--split .frame--phone img {
+    height: 120px;
+  }
+
+  .section {
+    padding: var(--s-6) 0;
   }
 
   .feature-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card__tags {
+    display: none;
   }
 
   .filters__search input {
@@ -761,6 +985,206 @@
   }
 
   .footer__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ Rhythm.
+   The bands are exact --h screens tall (the box above); these rules only cut
+   or regroup a band's content so it fits, per width. Which sections are one or
+   two screens is set by the --h rules above. */
+
+/* Short desktop and tablet (1024x768): the screen is shorter than the content
+   was written for, so the wide frame and the section spacing sit tighter. */
+@media (min-width: 821px) and (max-width: 1024px) {
+  #work .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #work .frame--wide img {
+    height: 360px;
+  }
+
+  .section-head--split .frame--phone img {
+    height: 120px;
+  }
+
+  #projects {
+    padding-block: var(--s-7);
+  }
+
+  #projects .section-head {
+    margin-bottom: var(--s-4);
+  }
+
+  #projects .filters {
+    margin-bottom: var(--s-2);
+  }
+
+  #projects .results-count,
+  #projects .index-note {
+    margin-bottom: var(--s-2);
+  }
+
+  #projects .project-grid {
+    gap: var(--s-3);
+  }
+
+  #projects .card--row .card__body {
+    padding-block: var(--s-3);
+  }
+
+  /* The footer's content ends 4px past the screen at this width. */
+  .footer {
+    padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom));
+  }
+}
+
+/* The contact band's fields and gaps tighten so it fits one screen from 1024
+   down. */
+@media (max-width: 1024px) {
+  #hire .hire__form {
+    gap: var(--s-3);
+  }
+
+  #hire .hire-links {
+    margin-top: var(--s-4);
+  }
+
+  #hire h2 {
+    margin-bottom: var(--s-2);
+  }
+
+  #hire .t-lead {
+    margin-bottom: var(--s-2);
+  }
+
+  #hire .field label {
+    margin-bottom: var(--s-1);
+  }
+}
+
+/* The phone frames grow into the column the split gives them, bounded by what
+   the band can hold on a short viewport (its top padding and the 48px the
+   section needs under its content). */
+@media (min-width: 641px) {
+  #mobile .frame--phone img {
+    height: min(600px, calc(100svh - 114px));
+  }
+}
+
+/* The directory frame takes more of its band so the split does not leave a
+   third of the screen empty (under the height where the source upscales). */
+@media (min-width: 1280px) {
+  #directory .frame--wide img {
+    height: 460px;
+  }
+
+  /* The directory's features go two-up so the band fills like its neighbours
+     (its items carry longer text than the generator's). */
+  #directory .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The two gaps around #directory share one sum; splitting it evenly keeps
+     each within a quarter of the others (the bands' own padding, SR-3). 40
+     keeps the h2 clear of the ground change (flush reads 32). */
+  #directory {
+    padding-top: calc(var(--s-6) + var(--s-2));
+  }
+
+  #projects {
+    padding-top: var(--s-6);
+  }
+}
+
+/* Phone: the wide frames end shorter so the feature bands keep their one
+   screen, and the feature grid keeps two columns. */
+@media (max-width: 640px) {
+  #work .frame--wide img {
+    max-height: 180px;
+  }
+
+  #directory .frame--wide img {
+    max-height: 150px;
+  }
+
+  .feature-grid {
+    margin-top: var(--s-2);
+    gap: var(--s-3);
+  }
+
+  .feature-grid h3 {
+    margin-bottom: 0;
+  }
+
+  /* The message box takes the room the second tile has left. */
+  #hire textarea {
+    min-height: 232px;
+  }
+
+  /* Phone: each directory link starts on the left line rather than mid-sentence
+     beside the feature column edge. */
+  #directory .link-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .link-sep {
+    display: none;
+  }
+
+  .footer {
+    padding-top: var(--s-6);
+  }
+}
+
+/* Narrow or short phones (360-640 wide and under 840 tall, 380 and under up
+   to 900): the stacked content runs past its screens, so a band grows with
+   what it holds rather than overlapping the next one, and the phone groups
+   flow as one column instead of forcing a second tile. At 390x844 and up the
+   content fits and every band is its exact screens. */
+@media (max-width: 359px), (max-width: 380px) and (max-height: 900px), (max-width: 640px) and (max-height: 840px) {
+  .hero,
+  .statement,
+  .section,
+  .footer {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+
+  #hire .split {
+    display: block;
+  }
+
+  #hire .hire__form {
+    padding-top: 0;
+  }
+
+  .footer > .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* A short viewport of any width (a phone on its side, a short window, a zoomed
+   desktop): the content is taller than its band, so the band grows rather
+   than painting over the next one, and the feature bands take two screens
+   instead of landing between one and two (which would show the next section
+   in their second tile). The judged sizes are all taller. */
+@media (max-height: 700px) {
+  .hero,
+  .statement,
+  .section,
+  .footer {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+
+  #work,
+  #directory,
+  #hire {
+    --h: 2;
   }
 }

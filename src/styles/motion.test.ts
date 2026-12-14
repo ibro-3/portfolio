@@ -28,4 +28,22 @@ describe("shipped CSS guards (Web Interface Guidelines)", () => {
   it("sets scroll-margin for anchored sections under the sticky header", () => {
     expect(css).toContain("scroll-margin-top");
   });
+
+  it("keeps one filled button style - no low-contrast secondary button", () => {
+    expect(css).not.toMatch(/\.btn--secondary/);
+  });
+
+  it("keeps card descriptions whole - no line clamp", () => {
+    expect(css).not.toMatch(/\.card__desc[^{]*\{[^}]*line-clamp/);
+  });
+
+  it("does not virtualize the short project index", () => {
+    expect(css).not.toMatch(/\.card\s*\{[^}]*content-visibility/);
+  });
+
+  const media820 = (css.split("@media (max-width: 820px)")[1] ?? "").split("@media")[0];
+  it("hands the header to the menu button at 820px", () => {
+    expect(media820).toMatch(/\.nav__toggle\s*\{[^}]*display:\s*inline-flex/);
+    expect(media820).toMatch(/\.nav__links\s*\{[^}]*display:\s*none/);
+  });
 });
