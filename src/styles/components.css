@@ -580,12 +580,6 @@ a:hover > .frame img {
   padding: 3px var(--s-2);
 }
 
-.card__footer {
-  margin-top: auto;
-  border-top: 1px solid var(--p-surface);
-  padding-top: var(--s-4);
-}
-
 .card__meta {
   font-variant-numeric: tabular-nums;
   color: var(--p-muted);
@@ -1171,5 +1165,26 @@ a:hover > .frame img {
   .footer > .wrap {
     display: flex;
     flex-direction: column;
+  }
+}
+
+/* A short viewport of any width (a phone on its side, a short window, a zoomed
+   desktop): the content is taller than its band, so the band grows rather
+   than painting over the next one, and the feature bands take two screens
+   instead of landing between one and two (which would show the next section
+   in their second tile). The judged sizes are all taller. */
+@media (max-height: 700px) {
+  .hero,
+  .statement,
+  .section,
+  .footer {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+
+  #work,
+  #directory,
+  #hire {
+    --h: 2;
   }
 }

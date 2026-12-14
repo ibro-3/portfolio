@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCurrentSection } from "../lib/useCurrentSection";
 
 const LINKS = [
@@ -12,12 +12,16 @@ const GITHUB = { href: "https://github.com/ibro-3", label: "GitHub" };
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const current = useCurrentSection(["work", "mobile", "projects", "about"]);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -43,7 +47,6 @@ export function Header() {
               key={link.href}
               href={link.href}
               aria-current={current === link.id ? "location" : undefined}
-              className={current === link.id ? "is-current" : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -55,6 +58,7 @@ export function Header() {
           Contact Me
         </a>
         <button
+          ref={toggleRef}
           className="nav__toggle"
           type="button"
           aria-label={open ? "Close Menu" : "Menu"}

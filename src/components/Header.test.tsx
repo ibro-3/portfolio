@@ -4,13 +4,15 @@ import App from "../App";
 import { Header } from "./Header";
 
 describe("Header", () => {
-  it("announces the menu state and closes on Escape", () => {
+  it("announces the menu state, closes on Escape and returns focus to the toggle", () => {
     render(<Header />);
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     const close = screen.getByRole("button", { name: "Close Menu" });
     expect(close).toHaveAttribute("aria-expanded", "true");
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+    const toggle = screen.getByRole("button", { name: "Menu" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
   });
 
   it("closes the menu when the primary action is taken", () => {

@@ -28,7 +28,6 @@ const COLUMNS: { heading: string; links: { href: string; label: string; external
   {
     heading: "Elsewhere",
     links: [
-      { href: "https://github.com/ibro-3", label: "GitHub Profile", external: true },
       { href: "https://linkedin.com/in/ibro-3", label: "LinkedIn", external: true },
       { href: "https://x.com/ibro_3", label: "X", external: true },
     ],
