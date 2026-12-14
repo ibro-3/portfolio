@@ -166,7 +166,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
             <div>
               <h2 id="directory-h">Yellow Djibouti</h2>
               <p className="t-lead">{directory?.description ?? DIRECTORY_FALLBACK.description}</p>
-              <p>
+              <p className="link-row">
                 <a
                   className="link"
                   href={directory?.homepageUrl ?? DIRECTORY_FALLBACK.homepageUrl}
@@ -176,7 +176,9 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
                 >
                   Open the Directory
                 </a>{" "}
-                ·{" "}
+                <span aria-hidden="true" className="link-sep">
+                  ·
+                </span>{" "}
                 <a
                   className="link"
                   href={directory?.url ?? DIRECTORY_FALLBACK.url}

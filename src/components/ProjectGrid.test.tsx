@@ -5,6 +5,7 @@ import {
   MAX_VISIBLE_PROJECTS,
   PHONE_MAX_VISIBLE_PROJECTS,
   ProjectGrid,
+  TABLET_MAX_VISIBLE_PROJECTS,
   visibleLimit,
 } from "./ProjectGrid";
 
@@ -94,8 +95,10 @@ describe("ProjectGrid", () => {
     expect(screen.getByRole("status")).toHaveTextContent("2 projects");
   });
 
-  it("keeps a shorter index on phones so the section stays two screens", () => {
+  it("keeps a shorter index on tablets and phones so the section stays two screens", () => {
     expect(visibleLimit(false)).toBe(MAX_VISIBLE_PROJECTS);
+    expect(visibleLimit(false, true)).toBe(TABLET_MAX_VISIBLE_PROJECTS);
+    expect(visibleLimit(true, true)).toBe(PHONE_MAX_VISIBLE_PROJECTS);
     expect(visibleLimit(true)).toBe(PHONE_MAX_VISIBLE_PROJECTS);
   });
 

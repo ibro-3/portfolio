@@ -5,32 +5,42 @@ import { useQueryParam } from "../lib/useQueryParam";
 import { ProjectCard } from "./ProjectCard";
 
 export const MAX_VISIBLE_PROJECTS = 10;
+/** Two cards share a tablet row, so the index keeps four full rows there. */
+export const TABLET_MAX_VISIBLE_PROJECTS = 8;
 /** A phone column holds one card per row, so the index keeps half of them and links the rest. */
-export const PHONE_MAX_VISIBLE_PROJECTS = 5;
+export const PHONE_MAX_VISIBLE_PROJECTS = 4;
 
-export function visibleLimit(isPhone: boolean): number {
-  return isPhone ? PHONE_MAX_VISIBLE_PROJECTS : MAX_VISIBLE_PROJECTS;
+export function visibleLimit(isPhone: boolean, isTablet = false): number {
+  if (isPhone) return PHONE_MAX_VISIBLE_PROJECTS;
+  return isTablet ? TABLET_MAX_VISIBLE_PROJECTS : MAX_VISIBLE_PROJECTS;
 }
 
 const PHONE_QUERY = "(max-width: 640px)";
+const TABLET_QUERY = "(max-width: 1024px)";
+/** A short screen cannot hold ten cards in two screens either. */
+const SHORT_QUERY = "(max-height: 880px)";
 
-function useIsPhone(): boolean {
-  const [isPhone, setIsPhone] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia(PHONE_QUERY).matches,
-  );
+function useVisibleLimit(): number {
+  const read = () => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return MAX_VISIBLE_PROJECTS;
+    }
+    const matches = (q: string) => window.matchMedia(q).matches;
+    return visibleLimit(matches(PHONE_QUERY), matches(TABLET_QUERY) || matches(SHORT_QUERY));
+  };
+  const [limit, setLimit] = useState(read);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
-    const list = window.matchMedia(PHONE_QUERY);
-    const onChange = () => setIsPhone(list.matches);
-    list.addEventListener("change", onChange);
-    return () => list.removeEventListener("change", onChange);
+    const lists = [PHONE_QUERY, TABLET_QUERY, SHORT_QUERY].map((q) => window.matchMedia(q));
+    const onChange = () => setLimit(read());
+    for (const list of lists) list.addEventListener("change", onChange);
+    return () => {
+      for (const list of lists) list.removeEventListener("change", onChange);
+    };
   }, []);
 
-  return isPhone;
+  return limit;
 }
 
 function isCategory(value: string): value is Category {
@@ -58,8 +68,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     [sorted, category, query],
   );
 
-  const isPhone = useIsPhone();
-  const visible = filtered.slice(0, visibleLimit(isPhone));
+  const limit = useVisibleLimit();
+  const visible = filtered.slice(0, limit);
   const hiddenCount = filtered.length - visible.length;
   const shotProject = projects.find((p) => p.screenshot);
 

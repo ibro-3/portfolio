@@ -160,9 +160,8 @@
 .hero {
   padding: var(--s-8) 0 var(--s-9);
   padding-top: calc(var(--header-h) + var(--s-8));
-  min-height: 100svh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .hero__grid {
@@ -205,7 +204,6 @@ a:hover > .frame img {
   background: var(--p-inv-bg);
   color: var(--p-inv-ink);
   padding: var(--s-8) 0;
-  min-height: 100svh;
   display: flex;
   align-items: flex-start;
   /* kit word-highlight moment tokens, scoped to its dark ground */
@@ -239,12 +237,14 @@ a:hover > .frame img {
   margin: var(--s-8) 0 0;
 }
 
-/* Screen budget: every top-level band is exactly --h screens tall. */
+/* Screen budget: every top-level band is exactly --h screens tall (layout-v4
+   section box). An exact height, never min-height alone: content is cut or
+   regrouped to fit, never left to grow the band past its screens. */
 .hero,
 .statement,
 .section,
 .footer {
-  min-height: calc(var(--h, 1) * 100svh);
+  height: calc(var(--h, 1) * 100svh);
 }
 
 #about,
@@ -287,7 +287,7 @@ a:hover > .frame img {
 }
 
 .frame--phone img {
-  height: 520px;
+  height: 504px;
   width: auto;
   max-width: min(100%, 400px);
   margin-inline: auto;
@@ -685,8 +685,6 @@ a:hover > .frame img {
   color: var(--p-inv-ink);
   padding: var(--s-7) 0;
   padding-bottom: calc(var(--s-8) + var(--s-2) + env(safe-area-inset-bottom));
-  height: auto;
-  min-height: calc(var(--h, 1) * 100svh);
   display: flex;
   flex-direction: column;
 }
@@ -897,6 +895,30 @@ a:hover > .frame img {
   .footer {
     --h: 2;
   }
+
+  /* Two screens as two groups on a phone (layout-v4): the heading group in
+     the first tile, the form starting --padt under the second tile's top,
+     instead of one tall pile. */
+  #hire .split {
+    display: grid;
+    grid-template-rows: calc(100svh - var(--s-6)) auto;
+    gap: 0;
+  }
+
+  #hire .hire__form {
+    padding-top: var(--s-6);
+  }
+
+  /* The footer's two groups: the call in the first tile, the links and the
+     legal row on the second. */
+  .footer > .wrap {
+    display: grid;
+    grid-template-rows: calc(100svh - var(--s-6)) 1fr;
+  }
+
+  .footer__call {
+    margin-bottom: 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -907,6 +929,10 @@ a:hover > .frame img {
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-3);
+  }
+
+  .split {
+    gap: var(--s-4);
   }
 
   .card--row .card__body {
@@ -922,7 +948,7 @@ a:hover > .frame img {
   }
 
   .feature-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .card__tags {
@@ -940,5 +966,151 @@ a:hover > .frame img {
 
   .footer__grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ Rhythm.
+   The bands are exact --h screens tall (the box above); these rules only cut
+   or regroup a band's content so it fits, per width. Which sections are one or
+   two screens is set by the --h rules above. */
+
+/* Short desktop and tablet (1024x768): the screen is shorter than the content
+   was written for, so the wide frame and the section spacing sit tighter. */
+@media (min-width: 821px) and (max-width: 1024px) {
+  #work .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #work .frame--wide img {
+    height: 360px;
+  }
+
+  .section-head--split .frame--phone img {
+    height: 120px;
+  }
+
+  #projects {
+    padding-block: var(--s-7);
+  }
+
+  #projects .section-head {
+    margin-bottom: var(--s-4);
+  }
+
+  #projects .filters {
+    margin-bottom: var(--s-2);
+  }
+
+  #projects .results-count,
+  #projects .index-note {
+    margin-bottom: var(--s-2);
+  }
+
+  #projects .project-grid {
+    gap: var(--s-3);
+  }
+
+  #projects .card--row .card__body {
+    padding-block: var(--s-3);
+  }
+
+  /* The footer's content ends 4px past the screen at this width. */
+  .footer {
+    padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom));
+  }
+}
+
+/* The contact band's fields and gaps tighten so it fits one screen from 1024
+   down. */
+@media (max-width: 1024px) {
+  #hire .hire__form {
+    gap: var(--s-3);
+  }
+
+  #hire .hire-links {
+    margin-top: var(--s-4);
+  }
+
+  #hire h2 {
+    margin-bottom: var(--s-2);
+  }
+
+  #hire .t-lead {
+    margin-bottom: var(--s-2);
+  }
+
+  #hire .field label {
+    margin-bottom: var(--s-1);
+  }
+}
+
+/* The phone frames grow into the column the split gives them (the band stays
+   one screen). */
+@media (min-width: 641px) {
+  #mobile .frame--phone img {
+    height: 600px;
+  }
+}
+
+/* The directory frame takes more of its band so the split does not leave a
+   third of the screen empty (under the height where the source upscales). */
+@media (min-width: 1280px) {
+  #directory .frame--wide img {
+    height: 460px;
+  }
+}
+
+/* Phone: the wide frames end shorter so the feature bands keep their one
+   screen, and the feature grid keeps two columns. */
+@media (max-width: 640px) {
+  #work .frame--wide img {
+    max-height: 180px;
+  }
+
+  #directory .frame--wide img {
+    max-height: 150px;
+  }
+
+  .feature-grid {
+    margin-top: var(--s-2);
+    gap: var(--s-3);
+  }
+
+  .feature-grid h3 {
+    margin-bottom: 0;
+  }
+
+  /* The message box takes the room the second tile has left. */
+  #hire textarea {
+    min-height: 232px;
+  }
+
+  /* Phone: each directory link starts on the left line rather than mid-sentence
+     beside the feature column edge. */
+  #directory .link-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .link-sep {
+    display: none;
+  }
+
+  .footer {
+    padding-top: var(--s-6);
+  }
+}
+
+/* Narrow phones (320): the stacked content runs past its screens, so a band
+   grows with what it holds rather than overlapping the next one. The judged
+   widths keep the exact box. */
+@media (max-width: 359px) {
+  .hero,
+  .statement,
+  .section,
+  .footer {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
   }
 }

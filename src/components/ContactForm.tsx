@@ -78,7 +78,7 @@ export function ContactForm() {
           </div>
         </div>
 
-        <form className="form" onSubmit={handleSubmit} noValidate>
+        <form className="form hire__form" onSubmit={handleSubmit} noValidate>
           <div className="field">
             <label htmlFor="field-name">Name</label>
             <input
