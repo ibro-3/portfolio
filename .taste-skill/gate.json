@@ -1,25 +1,16 @@
 {
- "start": "2026-12-13T07:20:27.492Z",
- "round": 2,
+ "start": "2026-12-14T08:58:00.070Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
- "status": "fail",
+ "status": "pass",
  "history": [
   {
-   "at": "2026-12-13T07:22:35.764Z",
+   "at": "2026-12-14T09:00:04.535Z",
    "mode": "manual",
-   "status": "fail",
-   "fails": 5,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-13T07:25:23.871Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 3,
-   "round": 2,
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
@@ -33,15 +24,11 @@
   "category": "software engineering services",
   "primary": "Contact Me",
   "rounds": 3,
-  "start": "2026-12-13T07:20:27.492Z",
+  "start": "2026-12-14T08:58:00.070Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "c286e98c2b3d4e21:27f76a36",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "c286e98c2b3d4e21",
+ "fp": "2ed67427896a3e78",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -85,8 +72,7 @@
     "msg": "10 cards hold only text: no picture, icon, UI fragment or effect in any of them",
     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency",
     "ids": [
@@ -111,68 +97,9 @@
     "wheres": [
      "h2#about-h \"APPROACH\""
     ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#mobile / section#directory",
-    "msg": "374px between these sections, +105% against the median 183px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "section#mobile / section#directory"
-    ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#directory / section#projects",
-    "msg": "366px between these sections, +67% against the median 219px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "section#directory / section#projects"
-    ]
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#hire / footer#contact",
-    "msg": "670px between these sections, +981% against the median 62px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "section-gaps"
-    ],
-    "wheres": [
-     "section#hire / footer#contact"
-    ]
    }
   ],
   "warns": [
-   {
-    "check": "flush",
-    "where": "h2#close-h \"Contact About a Project\"",
-    "msg": "its first line sits 20px under the top edge of footer#contact, where the ground changes",
-    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
    {
     "check": "scroll-reveal",
     "where": "section#about \"APPROACH Small releases, tested at every\"",
@@ -181,16 +108,6 @@
     "widths": [
      1440,
      390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "no-visual",
-    "where": "section#mobile \"NowPill\"",
-    "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     1440
     ],
     "from": "consistency"
    },
@@ -206,29 +123,42 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#projects / section#hire",
-    "msg": "131px between these sections, -28% against the median 183px of gaps at a change of ground",
+    "where": "section#mobile / section#directory",
+    "msg": "270px between these sections, +31% against the median 206px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
     "where": "section#work / section#mobile",
-    "msg": "uneven space at the edge of a band: 159px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "msg": "uneven space at the edge of a band: 157px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
-    "where": "section#mobile / section#directory",
-    "msg": "uneven space at the edge of a band: 60px outside its edge, 314px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "where": "section#projects / section#hire",
+    "msg": "uneven space at the edge of a band: 134px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "section#directory \"Yellow Djibouti\"",
+    "msg": "an empty hole 730x300px inside the section (33% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
     "widths": [
      1440
     ],
@@ -245,10 +175,10 @@
     "from": "consistency"
    },
    {
-    "check": "tab-wrap",
-    "where": "div.wrap > div.filters > div.filters__buttons > button.chip:nth-of-type(5) \"Rust & Desktop 1\"",
-    "msg": "the row of 5 tabs wraps onto 2 lines and leaves \"Rust & Desktop 1\" alone on the last",
-    "fix": "fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly",
+    "check": "nav-labels",
+    "where": "header#top > div.wrap.header__bar > a.btn.btn--primary \"Contact Me\"",
+    "msg": "\"Contact Me\" opens a section headed \"Send a Message\"",
+    "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
     ],
@@ -257,49 +187,17 @@
    {
     "check": "empty-area",
     "where": "main#main > section.hero \"Ibrahim: software engineer for hire\"",
-    "msg": "41% of the section is empty: 144px above its first content, 144px under its last (a.btn.btn--primary), in its 696px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "46% of the section is empty: 320px under its last (a.btn.btn--primary), in its 696px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "empty-area",
-    "where": "footer#contact \"Contact About a Project\"",
-    "msg": "50% of the section is empty: 240px of empty rows between its content, 21% beside content that covers under half the container, in its 804px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "action-repeat",
-    "where": "header#top > div.wrap.header__bar > a.btn.btn--primary:nth-of-type(2) \"contact me\"",
-    "msg": "\"contact me\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "tap-size",
-    "where": "nav:nth-of-type(4) > ul > li:nth-of-type(3) > a \"X\"",
-    "msg": "a 10x44px tap target: under the 44px a phone needs",
-    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
-    "widths": [
-     390,
-     320
     ],
     "from": "consistency"
    },
    {
     "check": "no-visual",
     "where": "section#work \"Expressive Profile\"",
-    "msg": "pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
@@ -309,18 +207,8 @@
    {
     "check": "no-visual",
     "where": "section#directory \"Yellow Djibouti\"",
-    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "heading-scale",
-    "where": "li:nth-of-type(1) > article.card.card--row > div.card__body > h3.card__title \"YtDlp\"",
-    "msg": "h3 headings in 2 sizes, 16.8px (\"GitHub Profile Blocks\") to 20.8px (x1.24)",
-    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
     "widths": [
      390
     ],
@@ -329,7 +217,7 @@
    {
     "check": "photo-set",
     "where": "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"ydj2-home-720.jpg\"",
-    "msg": "3 photographs in more than one look: lightness from 0.16 to 0.58; the odd one out is ydj2-home-720.jpg",
+    "msg": "3 photographs in more than one look: saturation from 0.18 to 0.58; the odd one out is ydj2-home-720.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -339,7 +227,17 @@
    {
     "check": "empty-area",
     "where": "section#hire \"Send a Message\"",
-    "msg": "37% of the section is empty: 608px under its last (p.t-small), in its 1624px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "36% of the section is empty: 576px of empty rows between its content, 16px under its last (p.t-small), in its 1624px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Contact About a Project\"",
+    "msg": "37% of the section is empty: 592px of empty rows between its content, in its 1584px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
@@ -358,60 +256,11 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 111,
-   "layout": 16
+   "consistency": 108,
+   "layout": 13
   }
  },
- "open": [
-  {
-   "check": "section-gaps",
-   "where": "section#mobile / section#directory",
-   "msg": "374px between these sections, +105% against the median 183px of gaps at a change of ground",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "section#mobile / section#directory"
-   ]
-  },
-  {
-   "check": "section-gaps",
-   "where": "section#directory / section#projects",
-   "msg": "366px between these sections, +67% against the median 219px",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "section#directory / section#projects"
-   ]
-  },
-  {
-   "check": "section-gaps",
-   "where": "section#hire / footer#contact",
-   "msg": "670px between these sections, +981% against the median 62px of gaps at a change of ground",
-   "fix": "use one gap between sections (all within 25% of each other)",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "section-gaps"
-   ],
-   "wheres": [
-    "section#hire / footer#contact"
-   ]
-  }
- ],
+ "open": [],
  "waived": [
   {
    "check": "no-visual",
@@ -455,8 +304,7 @@
    "msg": "10 cards hold only text: no picture, icon, UI fragment or effect in any of them",
    "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
    "widths": [
-    1440,
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
@@ -485,6 +333,6 @@
    "reason": "These headings are real product and section names (Expressive Profile, NowPill, Yellow Djibouti, Projects, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
  ],
- "warnCount": 19,
- "at": "2026-12-13T07:25:23.871Z"
+ "warnCount": 15,
+ "at": "2026-12-14T09:00:04.535Z"
 }
