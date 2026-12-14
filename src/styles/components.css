@@ -148,9 +148,10 @@
   cursor: pointer;
 }
 
-/* The hero carries the primary action on desktop; the menu holds it on phones. */
+/* The hero carries the primary action on desktop; the bar keeps it on tablets
+   and phones, beside the menu button. */
 @media (min-width: 821px) {
-  .nav__links .nav__cta {
+  .nav__cta {
     display: none;
   }
 }
@@ -875,10 +876,6 @@ a:hover > .frame img {
 
   .nav__links a {
     padding: var(--s-3) 0;
-  }
-
-  .nav__links .nav__cta {
-    margin-top: var(--s-3);
   }
 
   .section-head--split {
