@@ -19,9 +19,14 @@ describe("App", () => {
     expect(screen.getByRole("region", { name: "Approach" })).toBeInTheDocument();
   });
 
-  it("lists real projects from the synced GitHub data", () => {
+  it("lists recent active repositories and links to the full GitHub archive", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: "CRM" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Recent Work" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Amux" })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /View Repository/i }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /all .* repositories on GitHub/i })).toHaveAttribute(
+      "href",
+      "https://github.com/ibro-3",
+    );
   });
 });

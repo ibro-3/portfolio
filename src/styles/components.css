@@ -645,9 +645,43 @@ a:hover > .frame img {
   object-fit: contain;
 }
 
+.recent-list {
+  list-style: none;
+  display: grid;
+  gap: var(--s-5);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+}
+
+.recent-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-5);
+  align-items: end;
+  border: 1px solid var(--neu-border);
+  border-radius: var(--radius);
+  background: var(--p-bg);
+  padding: var(--s-5);
+  box-shadow: 4px 4px 12px var(--neu-shadow), -4px -4px 12px var(--neu-light);
+}
+
+.recent-item h3 {
+  margin: 0 0 var(--s-2);
+}
+
+.recent-item p {
+  color: var(--p-muted);
+  margin: 0 0 var(--s-3);
+}
+
+.recent-item .card__links {
+  color: var(--p-ink);
+  margin: 0;
+}
+
 .index-note {
   color: var(--p-muted);
-  margin: calc(var(--s-3) * -1) 0 var(--s-5);
+  margin: var(--s-5) 0 0;
 }
 
 .card__tags {

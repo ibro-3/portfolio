@@ -1,13 +1,14 @@
+import { PROFILE } from "../data/profile";
 import { CONTACT_EMAIL } from "../lib/contact";
 
 const COLUMNS: { heading: string; links: { href: string; label: string; external?: boolean }[] }[] = [
   {
     heading: "Work",
     links: [
-      { href: "#work", label: "Generator" },
-      { href: "#mobile", label: "Apps" },
-      { href: "#directory", label: "Directory" },
-      { href: "#projects", label: "Projects" },
+      { href: "#work-nowpill", label: "NowPill" },
+      { href: "#work-mailin", label: "Mailin" },
+      { href: "#work-yellow-djibouti", label: "Yellow Djibouti" },
+      { href: "#projects", label: "Recent Work" },
     ],
   },
   {
@@ -40,17 +41,26 @@ export function Footer() {
     <footer className="footer closing" id="contact" aria-labelledby="close-h">
       <div className="wrap">
         <div className="footer__call">
-          <h2 id="close-h">Contact About a Project</h2>
-          <p className="t-lead">Send a message and it opens in your email app.</p>
-          <a className="btn btn--primary" href="#hire">
-            Contact Me
-          </a>
-          <p className="footer__mail">
-            Or write to{" "}
+          <h2 id="close-h">Contact Ibrahim</h2>
+          <p className="t-lead">
+            Write to{" "}
             <a className="link" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
-            </a>
+            </a>{" "}
+            about a role or a project.
           </p>
+          {PROFILE.resumeUrl ? (
+            <p>
+              <a
+                className="link"
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View Résumé (opens in a new tab)
+              </a>
+            </p>
+          ) : null}
         </div>
         <div className="footer__end">
           <div className="footer__grid">
