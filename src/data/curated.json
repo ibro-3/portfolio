@@ -153,6 +153,28 @@
     ],
     "badge": "Work in progress"
   },
+  "snarf": {
+    "title": "Snarf",
+    "description": "Flutter desktop and Android video downloader using yt-dlp with pinned ffmpeg and aria2c binaries and Material 3 Expressive.",
+    "category": "flutter",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "yt-dlp",
+      "Material 3"
+    ]
+  },
+  "amux": {
+    "title": "Amux",
+    "description": "Go terminal multiplexer for AI agent sessions: a daemon tracks status, attaches instantly and gives each session its own worktree.",
+    "category": "go",
+    "tags": [
+      "Go",
+      "TUI",
+      "Daemon",
+      "Worktrees"
+    ]
+  },
   "TextClassification": {
     "title": "Text Classification",
     "description": "Text classification on mental-health text with scikit-learn pipelines in a Jupyter notebook.",

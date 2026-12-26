@@ -6,6 +6,7 @@ const CATEGORY_LABELS: Record<Project["category"], string> = {
   "react-web": "React & Web",
   "python-ml": "Python & ML",
   "rust-desktop": "Rust & Desktop",
+  go: "Go",
 };
 
 export function ProjectCard({

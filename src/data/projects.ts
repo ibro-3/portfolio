@@ -7,7 +7,7 @@ import generatedJson from "./repos.generated.json";
  * Private repos (ydj, student-depression-regression) are excluded by the
  * sync script and deliberately have no curated entries here.
  */
-export type Category = "flutter" | "react-web" | "python-ml" | "rust-desktop";
+export type Category = "flutter" | "react-web" | "python-ml" | "rust-desktop" | "go";
 
 export interface Screenshot {
   src: string;
@@ -64,6 +64,7 @@ export const CATEGORY_FILTERS: { id: Category | "all"; label: string }[] = [
   { id: "react-web", label: "React" },
   { id: "python-ml", label: "Python" },
   { id: "rust-desktop", label: "Rust" },
+  { id: "go", label: "Go" },
 ];
 
 export function filterProjects(

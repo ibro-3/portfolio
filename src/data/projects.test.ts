@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import curated from "./curated.json";
-import { filterProjects, type Project } from "./projects";
+import { CATEGORY_FILTERS, filterProjects, type Project } from "./projects";
 
-const CATEGORIES = ["flutter", "react-web", "python-ml", "rust-desktop"];
+const CATEGORIES = ["flutter", "react-web", "python-ml", "rust-desktop", "go"];
 
 describe("curated content", () => {
   it("every curated repo has a non-empty description of at most 160 characters", () => {
@@ -26,6 +26,25 @@ describe("curated content", () => {
 
   it("keeps deliberately hidden repos out of the curated set", () => {
     expect(curated).not.toHaveProperty("student-depression-regression");
+  });
+
+  it("has an editorial filter for Go projects", () => {
+    expect(CATEGORY_FILTERS.map((c) => c.id)).toContain("go");
+  });
+
+  it("curates the most active and recent repositories", () => {
+    for (const name of [
+      "nowpill",
+      "mailin",
+      "ytdlp",
+      "wishare",
+      "snarf",
+      "amux",
+      "ydj2",
+      "material3-github-profile",
+    ]) {
+      expect(curated, name).toHaveProperty(name);
+    }
   });
 });
 
