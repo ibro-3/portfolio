@@ -5,14 +5,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { ProjectGrid } from "./components/ProjectGrid";
-import { FLAGSHIP_IDS, PROJECTS, type Project } from "./data/projects";
-
-const flagships: Project[] = FLAGSHIP_IDS.flatMap((id) => {
-  const found = PROJECTS.find((p) => p.id === id);
-  return found ? [found] : [];
-});
-
-const gridProjects = PROJECTS.filter((p) => !FLAGSHIP_IDS.includes(p.id));
+import { PROJECTS } from "./data/projects";
 
 export default function App() {
   return (
@@ -21,8 +14,8 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Approach />
-        <FeaturedWork projects={flagships} />
-        <ProjectGrid projects={gridProjects} />
+        <FeaturedWork projects={PROJECTS} />
+        <ProjectGrid projects={PROJECTS} />
         <ContactForm />
       </main>
       <Footer />
