@@ -51,17 +51,23 @@ export function Approach() {
           Small releases, tested at every layer: a Flutter app and its Dart core, a Rust core for
           Linux and Windows, a Next.js directory - <strong>verified by tests and CI</strong>.
         </p>
-        <ul
+        <div
           className="statement__icons"
           role="img"
           aria-label={`Tools I use: ${TOOLS.map((t) => t.alt).join(", ")}`}
         >
           {TOOLS.map((tool) => (
-            <li key={tool.alt}>
-              <img src={tool.src} width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
-            </li>
+            <img
+              key={tool.alt}
+              src={tool.src}
+              width="44"
+              height="44"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

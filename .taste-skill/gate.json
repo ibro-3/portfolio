@@ -1,12 +1,12 @@
 {
- "start": "2026-12-14T08:58:00.070Z",
+ "start": "2026-12-26T08:13:29.715Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-14T09:00:04.535Z",
+   "at": "2026-12-26T08:15:47.347Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -24,31 +24,14 @@
   "category": "software engineering services",
   "primary": "Contact Me",
   "rounds": 3,
-  "start": "2026-12-14T08:58:00.070Z",
+  "start": "2026-12-26T08:13:29.715Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "2ed67427896a3e78",
+ "fp": "fbef17b3d4e2c84e",
  "page": "dist/index.html",
  "found": {
   "fails": [
-   {
-    "check": "no-visual",
-    "where": "section#projects \"Projects\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "no-visual"
-    ],
-    "wheres": [
-     "section#projects \"Projects\""
-    ]
-   },
    {
     "check": "no-visual",
     "where": "section#hire \"Send a Message\"",
@@ -67,25 +50,9 @@
     ]
    },
    {
-    "check": "card-visual",
-    "where": "section#projects > div.wrap > ul.project-grid \"FLUTTER · Dart · Updated Dec 4, 2026 · ★\"",
-    "msg": "10 cards hold only text: no picture, icon, UI fragment or effect in any of them",
-    "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "card-visual"
-    ],
-    "wheres": [
-     "section#projects > div.wrap > ul.project-grid \"FLUTTER · Dart · Updated Dec 4, 2026 · ★\""
-    ]
-   },
-   {
     "check": "copy-headings",
     "where": "h2#about-h \"APPROACH\"",
-    "msg": "\"APPROACH\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Expressive Profile\", \"NowPill\", \"Yellow Djibouti\", \"Projects\", ...)",
+    "msg": "\"APPROACH\" names no product, part, place or section (23 headings like it; at most one brand line per page) (and 22 more like it: \"NowPill\", \"Local and offline data\", \"Replay derived Habit Sco\", \"Spring driven Today dash\", ...)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -102,7 +69,7 @@
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#about \"APPROACH Small releases, tested at every\"",
+    "where": "section#about \"APPROACH I work across Flutter, Rust and\"",
     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -112,10 +79,10 @@
     "from": "consistency"
    },
    {
-    "check": "off-grid",
-    "where": "section#projects > div.wrap > div.section-head.section-head--split > figure.frame.frame--phone",
-    "msg": "two common left edges of one section 4px apart: 732px (3 elements, like this one) and 728px (5)",
-    "fix": "move it onto the page margin, or the column edge its section uses",
+    "check": "no-visual",
+    "where": "section#work-wishare \"Wishare\"",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      1440
     ],
@@ -123,42 +90,79 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#mobile / section#directory",
-    "msg": "270px between these sections, +31% against the median 206px of gaps at a change of ground",
+    "where": "section#work-nowpill / section#work-mailin",
+    "msg": "139px between these sections, -29% against the median 195px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
-    "where": "section#work / section#mobile",
-    "msg": "uneven space at the edge of a band: 157px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "where": "section#work-mailin / section#work-yellow-djibouti",
+    "msg": "301px between these sections, +55% against the median 195px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#work-ytdlp / section#work-wishare",
+    "msg": "301px between these sections, +55% against the median 195px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#work-wishare / section#projects",
+    "msg": "307px between these sections, +40% against the median 219px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#work-yellow-djibouti / section#work-ytdlp",
+    "msg": "uneven space at the edge of a band: 159px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
     "where": "section#projects / section#hire",
-    "msg": "uneven space at the edge of a band: 134px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "msg": "uneven space at the edge of a band: 99px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "hole",
-    "where": "section#directory \"Yellow Djibouti\"",
-    "msg": "an empty hole 730x300px inside the section (33% of the screen's height), with content above and below it",
+    "where": "section#work-yellow-djibouti \"Yellow Djibouti\"",
+    "msg": "an empty hole 726x242px inside the section (27% of the screen's height), with content above and below it",
     "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.case-study__intro.split > div.visual-pair > figure.frame.frame--wide:nth-of-type(1) > img \"wishare-showcase.png\"",
+    "msg": "5 photographs in more than one look: lightness from 0.18 to 0.93; the odd one out is wishare-showcase.png",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      1440
     ],
@@ -167,7 +171,7 @@
    {
     "check": "nav-labels",
     "where": "header#top > a.skip-link \"Skip to content\"",
-    "msg": "\"Skip to content\" opens a section headed \"Ibrahim: software engineer for hire\"",
+    "msg": "\"Skip to content\" opens a section headed \"Ibrahim: Flutter, Rust and React engineer\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -185,19 +189,31 @@
     "from": "consistency"
    },
    {
-    "check": "empty-area",
-    "where": "main#main > section.hero \"Ibrahim: software engineer for hire\"",
-    "msg": "46% of the section is empty: 320px under its last (a.btn.btn--primary), in its 696px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "check": "photo-repeat",
+    "where": "div.case-study__intro.split > div.phone-row > figure.frame.frame--phone:nth-of-type(1) > img \"nowpill-store-habits.jpg\"",
+    "msg": "the photograph nowpill-store-habits.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
-     1440
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div.case-study__intro.split > div.phone-row > figure.frame.frame--phone:nth-of-type(2) > img \"nowpill-store-today.png\"",
+    "msg": "the photograph nowpill-store-today.png is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
     ],
     "from": "consistency"
    },
    {
     "check": "no-visual",
-    "where": "section#work \"Expressive Profile\"",
-    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "where": "section#work-mailin \"Mailin\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
@@ -206,9 +222,29 @@
    },
    {
     "check": "no-visual",
-    "where": "section#directory \"Yellow Djibouti\"",
-    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
+    "where": "section#work-yellow-djibouti \"Yellow Djibouti\"",
+    "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#work-ytdlp \"YtDlp\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hire / footer#contact",
+    "msg": "94px between these sections, +49% against the median 63px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
     ],
@@ -216,9 +252,19 @@
    },
    {
     "check": "photo-set",
-    "where": "div.wrap > div.split.split--top > figure.frame.frame--wide > img \"ydj2-home-720.jpg\"",
-    "msg": "3 photographs in more than one look: saturation from 0.18 to 0.58; the odd one out is ydj2-home-720.jpg",
+    "where": "div.wrap > div.case-study__intro.split > figure.frame.frame--wide > img \"ydj2-home-720.jpg\"",
+    "msg": "6 photographs in more than one look: lightness from 0.48 to 0.93; saturation from 0.15 to 0.46; the odd one out is ydj2-home-720.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap > div.section-head.section-head--split > figure.frame.frame--wide > img \"m3-projects.png\"",
+    "msg": "a photograph is 3x or more wider than drawn on the phone, with no srcset: m3-projects.png is 1440px (191 KB, lazy) for a 356px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
     "widths": [
      390
     ],
@@ -236,8 +282,8 @@
    },
    {
     "check": "empty-area",
-    "where": "footer#contact \"Contact About a Project\"",
-    "msg": "37% of the section is empty: 592px of empty rows between its content, in its 1584px of rows (WARN over 35%, FAIL over 50%)",
+    "where": "footer#contact \"Contact Ibrahim\"",
+    "msg": "49% of the section is empty: 784px of empty rows between its content, in its 1592px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
@@ -245,41 +291,24 @@
     "from": "consistency"
    },
    {
-    "check": "copy-stat-strip",
-    "msg": "stat strip x1",
-    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
-    "widths": [],
-    "from": "copy",
-    "where": "copy x1: \"10 / 4 / 3 / 2 / 1\"",
-    "exact": false
+    "check": "collide",
+    "where": "section#projects > div.wrap > p.index-note > a.link \"See all 15 repositories on GitHub\"",
+    "msg": "the words \"See all 15 repositories on GitHu\" run out of their section into the next one (section#hire): the section is shorter than what it holds",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 108,
+   "consistency": 124,
    "layout": 13
   }
  },
  "open": [],
  "waived": [
-  {
-   "check": "no-visual",
-   "where": "section#projects \"Projects\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "no-visual"
-   ],
-   "wheres": [
-    "section#projects \"Projects\""
-   ],
-   "reason": "The repository index is a textual catalogue by design; only 1 of its 10 indexed repositories ships a screenshot, and inventing UI for the others would be fabrication."
-  },
   {
    "check": "no-visual",
    "where": "section#hire \"Send a Message\"",
@@ -299,26 +328,9 @@
    "reason": "The contact section's content is the form and the real inbox line; the tool icons were deliberately deduplicated into the Approach band, and a decorative picture would add no information."
   },
   {
-   "check": "card-visual",
-   "where": "section#projects > div.wrap > ul.project-grid \"FLUTTER · Dart · Updated Dec 4, 2026 · ★\"",
-   "msg": "10 cards hold only text: no picture, icon, UI fragment or effect in any of them",
-   "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "card-visual"
-   ],
-   "wheres": [
-    "section#projects > div.wrap > ul.project-grid \"FLUTTER · Dart · Updated Dec 4, 2026 · ★\""
-   ],
-   "reason": "The repository index is a textual catalogue by design; only 1 of its 10 indexed repositories ships a screenshot, and inventing UI for the others would be fabrication."
-  },
-  {
    "check": "copy-headings",
    "where": "h2#about-h \"APPROACH\"",
-   "msg": "\"APPROACH\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Expressive Profile\", \"NowPill\", \"Yellow Djibouti\", \"Projects\", ...)",
+   "msg": "\"APPROACH\" names no product, part, place or section (23 headings like it; at most one brand line per page) (and 22 more like it: \"NowPill\", \"Local and offline data\", \"Replay derived Habit Sco\", \"Spring driven Today dash\", ...)",
    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
    "widths": [
     1440
@@ -330,9 +342,9 @@
    "wheres": [
     "h2#about-h \"APPROACH\""
    ],
-   "reason": "These headings are real product and section names (Expressive Profile, NowPill, Yellow Djibouti, Projects, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
+   "reason": "These headings are real product and section names (NowPill, Mailin, Yellow Djibouti, Recent Work, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
  ],
- "warnCount": 15,
- "at": "2026-12-14T09:00:04.535Z"
+ "warnCount": 23,
+ "at": "2026-12-26T08:15:47.347Z"
 }

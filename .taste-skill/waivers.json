@@ -1,22 +1,12 @@
 [
   {
     "check": "no-visual",
-    "target": "#projects",
-    "reason": "The repository index is a textual catalogue by design; only 1 of its 10 indexed repositories ships a screenshot, and inventing UI for the others would be fabrication."
-  },
-  {
-    "check": "card-visual",
-    "target": "ul.project-grid",
-    "reason": "The repository index is a textual catalogue by design; only 1 of its 10 indexed repositories ships a screenshot, and inventing UI for the others would be fabrication."
-  },
-  {
-    "check": "no-visual",
     "target": "#hire",
     "reason": "The contact section's content is the form and the real inbox line; the tool icons were deliberately deduplicated into the Approach band, and a decorative picture would add no information."
   },
   {
     "check": "copy-headings",
     "target": "h2#about-h",
-    "reason": "These headings are real product and section names (Expressive Profile, NowPill, Yellow Djibouti, Projects, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
+    "reason": "These headings are real product and section names (NowPill, Mailin, Yellow Djibouti, Recent Work, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
 ]

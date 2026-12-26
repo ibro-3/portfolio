@@ -59,6 +59,31 @@ export function CaseStudyVisual({
     );
   }
 
+  if (project.id === "wishare" && project.screenshot) {
+    return (
+      <div className="visual-pair">
+        <figure className="frame frame--wide frame--contain">
+          <img
+            src={project.screenshot.src}
+            width={project.screenshot.width}
+            height={project.screenshot.height}
+            alt={project.screenshot.alt}
+            loading="lazy"
+          />
+        </figure>
+        <figure className="frame frame--wide">
+          <img
+            src="./img/wishare-security.svg"
+            width={600}
+            height={400}
+            alt="Wishare pairing and transfer flow from QR pairing through SRP-6a PAKE to direct HTTPS"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    );
+  }
+
   if (project.screenshot) {
     const portrait = project.screenshot.height > project.screenshot.width;
     return (

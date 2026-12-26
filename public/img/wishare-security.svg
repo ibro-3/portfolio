@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Wishare pairing and transfer flow">
+  <rect width="600" height="400" rx="12" fill="#ebf0ee"/>
+  <g font-family="Geist, system-ui, sans-serif" fill="#06525c">
+    <text x="32" y="52" font-size="18" font-weight="600">Pairing and transfer</text>
+    <rect x="32" y="80" width="536" height="76" rx="10" fill="#f7f9f8" stroke="#cfdcd6"/>
+    <text x="52" y="110" font-size="15" font-weight="600">1 · QR pairing</text>
+    <text x="52" y="136" font-size="13" fill="#17545e">Certificate fingerprint and PIN on both devices</text>
+    <path d="M300 156 v28" stroke="#06525c" stroke-width="2"/>
+    <rect x="32" y="184" width="536" height="76" rx="10" fill="#f7f9f8" stroke="#cfdcd6"/>
+    <text x="52" y="214" font-size="15" font-weight="600">2 · SRP-6a PAKE</text>
+    <text x="52" y="240" font-size="13" fill="#17545e">PIN never sent; session key bound to each request</text>
+    <path d="M300 260 v28" stroke="#06525c" stroke-width="2"/>
+    <rect x="32" y="288" width="536" height="76" rx="10" fill="#06525c"/>
+    <text x="52" y="318" font-size="15" font-weight="600" fill="#f7f9f8">3 · Direct HTTPS</text>
+    <text x="52" y="344" font-size="13" fill="#c1d0d2">Resumable chunks, SHA-256 verified, no relay</text>
+  </g>
+</svg>

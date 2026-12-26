@@ -1,36 +1,35 @@
 # Web Interface Guidelines Review
 
-Reviewed 2026-12-05 against `web-design-guidelines/references/command.md`
-(pinned snapshot in the skill). Searched `src/**/*.{ts,tsx,css}` plus
-`index.html`; findings below use the skill's `file:line` format.
+Reviewed 2026-12-26 against `web-design-guidelines/references/command.md` and axe-core on the full rendered `App`. Searched `src/**/*.{ts,tsx,css}` plus `index.html`; findings use the skill's `file:line` format.
 
 ## src/App.tsx
 
-✓ pass — skip link targets `#main`, single `h1`, landmarks header/main/footer
+✓ pass — skip link targets `#main`, single `h1`, landmarks header/main/footer, full-page axe run clean (59 tests passing)
 
 ## src/components/Header.tsx
 
 ✓ pass — menu is a real `<button>` with `aria-label="Menu"` + `aria-expanded`
-✓ pass — nav links are real `<a href>`, mobile menu closes on navigation
+✓ pass — nav links are real `<a href>`, mobile menu closes on navigation and on Escape with focus returned to the toggle
+✓ pass — `aria-current="location"` follows the active case-study section via `useCurrentSection`
 
 ## src/components/Hero.tsx
 
-✓ pass — hero `<img>` has explicit width/height (1440×788) and `fetchPriority="high"`
+✓ pass — hero `<img>` has explicit width/height, `srcSet`, `sizes` and `fetchPriority="high"`
+✓ pass — one primary action (`#hire`) and one secondary link (`#work-nowpill`)
 
-## src/components/FeaturedWork.tsx
+## src/components/Approach.tsx
 
-✓ pass — below-fold images `loading="lazy"` with explicit dimensions
+✓ pass — tool icon row is a single `role="img"` container with an `aria-label` and decorative `<img>` children (axe: no `aria-allowed-role` or `listitem` violations)
+✓ pass — `word-highlight` moment still renders full ink under reduced motion
 
-## src/components/ProjectCard.tsx
+## src/components/CaseStudySection.tsx / CaseStudyVisual.tsx
 
-✓ pass — screenshot-less projects render a stack panel (`aria-hidden`), never a broken `<img>`
-✓ pass — star count is ternary-rendered; no stray “0” for 0-star repos
+✓ pass — each case study is a `<section>` labelled by its `h2`; decisions use `h3` under that `h2`; stack line is plain text on the wrap edge
+✓ pass — every `<img>` has explicit dimensions and descriptive `alt`; CSS/role="img" diagrams carry `aria-label` with verified architecture facts
 
 ## src/components/ProjectGrid.tsx
 
-✓ pass — filters are `<button aria-pressed>`, state mirrored to `?category=`/`?q=`
-✓ pass — result count in `role="status"` live region; empty state has “Clear Filters” action
-✓ pass — search input labelled, `autocomplete="off"`, `spellCheck={false}`
+✓ pass — compact "Recent Work" list uses `<ul role="list">`, real `<time dateTime>` recency, unique accessible link names announcing new tabs, and real full-colour tool icons with `alt`
 
 ## src/components/ContactForm.tsx
 
@@ -40,37 +39,30 @@ Reviewed 2026-12-05 against `web-design-guidelines/references/command.md`
 
 ## src/components/Footer.tsx
 
-✓ pass — footer navs labelled per column; external links real `<a>` with `rel="noreferrer"`
+✓ pass — footer navs labelled per column; external links real `<a>` with `rel="noreferrer"`; no redundant CTA loop
 
 ## src/styles/base.css
 
-src/styles/base.css:1 - ✓ pass for `:focus-visible` ring, `scroll-margin-top`,
-`prefers-reduced-motion` block, `touch-action: manipulation`, safe-area padding
+✓ pass — `:focus-visible` ring, `scroll-margin-top`, `prefers-reduced-motion` block, `touch-action: manipulation`, safe-area padding
 
 ## src/styles/components.css
 
-✓ pass — no `transition: all` (explicit properties only), no `outline: none`,
-tabular numbers on counts/dates, `content-visibility: auto` on cards,
-long text clamped (`line-clamp`) with `min-width: 0` on card body
+✓ pass — no `transition: all`, no `outline: none`, light focus ring on inverted surfaces, tabular numbers on counts/dates, no `line-clamp` on `.card__desc`, no `content-visibility` on `.card`
 
 ## index.html
 
-index.html:1 - viewport allows zoom (no `user-scalable=no`), `theme-color`
-matches `--p-bg` (`#f7f9f8`), `preconnect` for font origins, `display=swap`
+✓ pass — viewport allows zoom, `theme-color`, `preconnect` for font origins, `display=swap`, updated title/description and social tags
 
-## Anti-pattern sweep (grep, production code only)
+## Anti-pattern sweep (production code only)
 
 - `transition: all` — none
 - `outline: none` — none
 - `user-scalable=no` / `maximum-scale` — none
 - `autoFocus` — none
-- `<div onClick>` / span click handlers — none (all onClick on `<a>`/`<button>`)
-- `<img>` without width/height — none (4 images, all dimensioned; 1 eager, 3 lazy)
+- `<div onClick>` / span click handlers — none
+- `<img>` without width/height — none
 - `...` in copy — none (spread syntax only); loading/status copy ends with `…`
 
 ## Known waivers
 
-- None. The contact address in `src/lib/contact.ts` is the owner's real
-  inbox (the form composes a mailto:; copy says nothing is sent from the
-  page). The Yellow Djibouti flagship section (`#directory`) follows the
-  same image/link rules as the other flagships.
+- None. The contact address in `src/lib/contact.ts` is the owner's real inbox (the form composes a `mailto:`; copy says nothing is sent from the page). Taste-skill waivers remain only for `#hire` (no decorative visual) and `h2#about-h` ("Approach" not in the kit's gloss vocabulary).

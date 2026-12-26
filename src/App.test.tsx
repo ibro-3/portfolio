@@ -29,4 +29,11 @@ describe("App", () => {
       "https://github.com/ibro-3",
     );
   });
+
+  it("has no axe violations across the full page", async () => {
+    const { container } = render(<App />);
+    const { default: axe } = await import("axe-core");
+    const results = await axe.run(container);
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
 });

@@ -3,6 +3,11 @@ import { formatDate } from "../lib/format";
 
 /** Compact archive of active work outside the case studies, ranked by synced recency. */
 const RECENT_IDS = ["amux", "material3-github-profile", "snarf"];
+const ICONS: Record<string, { src: string; alt: string }> = {
+  amux: { src: "./icons/go.svg", alt: "Go" },
+  "material3-github-profile": { src: "./icons/react.svg", alt: "React" },
+  snarf: { src: "./icons/flutter.svg", alt: "Flutter" },
+};
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   const recent = projects
@@ -24,8 +29,6 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             <figure className="frame frame--wide">
               <img
                 src={shot.src}
-                srcSet={shot.srcSet}
-                sizes={shot.sizes}
                 width={shot.width}
                 height={shot.height}
                 alt={shot.alt}
@@ -48,11 +51,6 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 </p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <ul className="card__tags">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
               </div>
               <p className="card__links">
                 <a
@@ -74,6 +72,16 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                   </a>
                 ) : null}
               </p>
+              {ICONS[project.id] ? (
+                <img
+                  className="recent-item__icon"
+                  src={ICONS[project.id].src}
+                  width={64}
+                  height={64}
+                  alt={ICONS[project.id].alt}
+                  loading="lazy"
+                />
+              ) : null}
             </li>
           ))}
         </ul>

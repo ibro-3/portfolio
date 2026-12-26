@@ -73,11 +73,7 @@ export function CaseStudySection({
         <div className="case-study__outcome">
           {study.result ? <p className="t-lead case-study__result">{study.result}</p> : null}
           {study.status ? <p className="case-study__status">{study.status}</p> : null}
-          <ul className="card__tags" aria-label="Stack">
-            {study.stack.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          <p className="case-study__stack">{study.stack.join(" · ")}</p>
         </div>
       </div>
     </section>
