@@ -1,35 +1,49 @@
-import { formatNumber } from "../lib/format";
+import { PROFILE } from "../data/profile";
 
-export function Hero({ repoCount }: { repoCount: number }) {
+export function Hero() {
   return (
     <section className="hero" data-enter aria-labelledby="hero-h">
       <div className="wrap">
         <div className="hero__grid hero-text">
           <div className="hero__text">
-            <h1 id="hero-h">Ibrahim: software engineer for hire</h1>
+            <h1 id="hero-h">{PROFILE.name}: Flutter, Rust and React engineer</h1>
             <p className="hero__lead">
-              I’m Ibrahim. I build Flutter apps, React interfaces and Django services, and{" "}
-              {formatNumber(repoCount)} public repositories are on GitHub.
+              I build offline Flutter apps, native Rust desktop software and Next.js services.
+              NowPill v0.70.0, Yellow Djibouti's 155 static pages and Mailin's shared Rust core show
+              the work.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href="#hire">
                 Contact Me
               </a>
-              <a className="link" href="#work">
+              <a className="link" href="#work-nowpill">
                 See the Work
               </a>
             </div>
           </div>
           <div className="hero__window hero__media">
-            <img
-              src="./img/m3-editor.png"
-              srcSet="./img/m3-editor-720.jpg 720w, ./img/m3-editor.png 1440w"
-              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc(100vw - 128px), 588px"
-              width={1440}
-              height={788}
-              alt="The Expressive Profile editor with a live GitHub profile preview"
-              fetchPriority="high"
-            />
+            <div className="phone-row">
+              <figure className="frame frame--phone">
+                <img
+                  src="./img/nowpill-store-habits.png"
+                  srcSet="./img/nowpill-store-habits-540.jpg 540w, ./img/nowpill-store-habits.png 1080w"
+                  sizes="(max-width: 640px) calc((100vw - 48px) / 2), 260px"
+                  width={1080}
+                  height={2160}
+                  alt="NowPill habits screen with a progress ring and daily habit rows"
+                  fetchPriority="high"
+                />
+              </figure>
+              <figure className="frame frame--phone">
+                <img
+                  src="./img/nowpill-store-today.png"
+                  sizes="(max-width: 640px) calc((100vw - 48px) / 2), 260px"
+                  width={1080}
+                  height={2160}
+                  alt="NowPill today screen with tasks and habits"
+                />
+              </figure>
+            </div>
           </div>
         </div>
       </div>

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useCurrentSection } from "../lib/useCurrentSection";
 
 const LINKS = [
-  { href: "#work", id: "work", label: "Expressive Profile" },
-  { href: "#mobile", id: "mobile", label: "NowPill" },
-  { href: "#projects", id: "projects", label: "Projects" },
+  { href: "#work-nowpill", id: "work-nowpill", label: "NowPill" },
+  { href: "#work-mailin", id: "work-mailin", label: "Mailin" },
+  { href: "#work-yellow-djibouti", id: "work-yellow-djibouti", label: "Yellow Djibouti" },
+  { href: "#projects", id: "projects", label: "Recent Work" },
   { href: "#about", id: "about", label: "Approach" },
 ];
 
@@ -13,7 +14,7 @@ const GITHUB = { href: "https://github.com/ibro-3", label: "GitHub" };
 export function Header() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const current = useCurrentSection(["work", "mobile", "projects", "about"]);
+  const current = useCurrentSection(LINKS.map((link) => link.id));
 
   useEffect(() => {
     if (!open) return;

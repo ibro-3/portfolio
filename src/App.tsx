@@ -19,7 +19,7 @@ export default function App() {
     <>
       <Header />
       <main id="main" tabIndex={-1}>
-        <Hero repoCount={PROJECTS.length} />
+        <Hero />
         <Approach />
         <FeaturedWork projects={flagships} />
         <ProjectGrid projects={gridProjects} />

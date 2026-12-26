@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PROFILE } from "../data/profile";
 
 const TOOLS = [
   { src: "./icons/react.svg", alt: "React" },
@@ -33,9 +34,22 @@ export function Approach() {
     <section className="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
       <div className="wrap">
         <h2 className="t-label" id="about-h">Approach</h2>
+        <p className="about__bio t-lead">
+          I work across Flutter, Rust and React, shipping local and offline software with tests at
+          every layer.
+          {PROFILE.availability ? ` ${PROFILE.availability}.` : ""}
+          {PROFILE.resumeUrl ? (
+            <>
+              {" "}
+              <a className="link" href={PROFILE.resumeUrl} target="_blank" rel="noreferrer">
+                View Résumé (opens in a new tab)
+              </a>
+            </>
+          ) : null}
+        </p>
         <p className="statement__text mo-wh__text">
-          Small releases, tested at every layer: a Flutter app and its Dart core, a React screen and
-          its Vitest suite, a Django API and its migrations - <strong>shipped in Docker</strong>.
+          Small releases, tested at every layer: a Flutter app and its Dart core, a Rust core for
+          Linux and Windows, a Next.js directory - <strong>verified by tests and CI</strong>.
         </p>
         <ul
           className="statement__icons"
