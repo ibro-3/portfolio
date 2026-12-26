@@ -27,34 +27,42 @@ export function CaseStudySection({
           <div>
             <h2 id={headingId}>{project.title}</h2>
             <p className="t-lead case-study__problem">{study.problem}</p>
-            <p className="link-row">
-              <a
-                className="link"
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`See the ${project.title} Repository (opens in a new tab)`}
-              >
-                View Repository
-              </a>
-              {project.homepageUrl ? (
-                <>
-                  {" "}
-                  <span aria-hidden="true" className="link-sep">
-                    ·
-                  </span>{" "}
+            {project.url || project.homepageUrl ? (
+              <p className="link-row">
+                {project.url ? (
                   <a
                     className="link"
-                    href={project.homepageUrl}
+                    href={project.url}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Open the ${project.title} demo (opens in a new tab)`}
+                    aria-label={`See the ${project.title} Repository (opens in a new tab)`}
                   >
-                    Open the Demo
+                    View Repository
                   </a>
-                </>
-              ) : null}
-            </p>
+                ) : null}
+                {project.homepageUrl ? (
+                  <>
+                    {project.url ? (
+                      <>
+                        {" "}
+                        <span aria-hidden="true" className="link-sep">
+                          ·
+                        </span>{" "}
+                      </>
+                    ) : null}
+                    <a
+                      className="link"
+                      href={project.homepageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open the ${project.title} demo (opens in a new tab)`}
+                    >
+                      Open the Demo
+                    </a>
+                  </>
+                ) : null}
+              </p>
+            ) : null}
           </div>
           <CaseStudyVisual project={project} study={study} variant={variant} />
         </div>

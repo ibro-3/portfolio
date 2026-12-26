@@ -1,12 +1,12 @@
 {
- "start": "2026-12-26T08:13:29.715Z",
+ "start": "2026-12-26T09:04:45.806Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-26T08:15:47.347Z",
+   "at": "2026-12-26T09:07:05.855Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -24,11 +24,11 @@
   "category": "software engineering services",
   "primary": "Contact Me",
   "rounds": 3,
-  "start": "2026-12-26T08:13:29.715Z",
+  "start": "2026-12-26T09:04:45.806Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "fbef17b3d4e2c84e",
+ "fp": "35824699e0b7249a",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -144,7 +144,8 @@
     "msg": "uneven space at the edge of a band: 99px outside its edge, 60px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
@@ -261,16 +262,6 @@
     "from": "consistency"
    },
    {
-    "check": "photo-weight",
-    "where": "div.wrap > div.section-head.section-head--split > figure.frame.frame--wide > img \"m3-projects.png\"",
-    "msg": "a photograph is 3x or more wider than drawn on the phone, with no srcset: m3-projects.png is 1440px (191 KB, lazy) for a 356px frame; on a phone it arrives late and its frame shows only its ground until then",
-    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "empty-area",
     "where": "section#hire \"Send a Message\"",
     "msg": "36% of the section is empty: 576px of empty rows between its content, 16px under its last (p.t-small), in its 1624px of rows (WARN over 35%, FAIL over 50%)",
@@ -289,22 +280,12 @@
      390
     ],
     "from": "consistency"
-   },
-   {
-    "check": "collide",
-    "where": "section#projects > div.wrap > p.index-note > a.link \"See all 15 repositories on GitHub\"",
-    "msg": "the words \"See all 15 repositories on GitHu\" run out of their section into the next one (section#hire): the section is shorter than what it holds",
-    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
-    "widths": [
-     320
-    ],
-    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 124,
-   "layout": 13
+   "consistency": 126,
+   "layout": 14
   }
  },
  "open": [],
@@ -345,6 +326,6 @@
    "reason": "These headings are real product and section names (NowPill, Mailin, Yellow Djibouti, Recent Work, Approach, Send a Message) that the kit's gloss vocabulary simply does not list."
   }
  ],
- "warnCount": 23,
- "at": "2026-12-26T08:15:47.347Z"
+ "warnCount": 21,
+ "at": "2026-12-26T09:07:05.856Z"
 }

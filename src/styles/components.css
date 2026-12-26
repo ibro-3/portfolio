@@ -488,199 +488,11 @@ a:hover > .frame img {
   color: var(--p-muted);
 }
 
-/* Filters */
-.filters {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-5);
-  align-items: end;
-  margin-bottom: var(--s-4);
-}
-
-.filters__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-}
-
-.chip {
-  min-height: 44px;
-  padding: var(--s-2) var(--s-4);
-  border: 1px solid var(--p-ink);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--p-ink);
-  font-weight: 550;
-  cursor: pointer;
-  box-shadow: 3px 3px 8px var(--neu-shadow), -3px -3px 8px var(--neu-light);
-  transition: background-color 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out;
-  font-variant-numeric: tabular-nums;
-}
-
-.chip:hover {
-  background: var(--p-surface);
-}
-
-.chip.is-active {
-  background: var(--p-accent);
-  border-color: var(--p-accent);
-  color: var(--p-accent-ink);
-  box-shadow: inset 2px 2px 6px rgb(6 82 92 / 0.35), inset -2px -2px 6px rgb(255 255 255 / 0.14);
-}
-
-.chip__count {
-  font-size: 0.85em;
-}
-
-.filters__search label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: var(--s-2);
-}
-
-.filters__search input {
-  min-height: 44px;
-  width: 100%;
-  padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--p-muted);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: inset 2px 2px 6px rgb(6 82 92 / 0.08);
-}
-
-.results-count {
-  color: var(--p-muted);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: var(--s-5);
-}
-
-/* Project cards */
-.project-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-4);
-}
-
-.project-grid > li {
-  min-width: 0;
-}
-
-.card {
-  height: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--neu-border);
-  border-radius: var(--radius);
-  background: #fff;
-  overflow: hidden;
-  box-shadow: 6px 6px 14px var(--neu-shadow), -6px -6px 14px var(--neu-light);
-  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 10px 14px 24px var(--neu-shadow-deep), -6px -6px 14px var(--neu-light);
-}
-
-.card__shot img {
-  transition: transform 220ms ease-out;
-}
-
-.card:hover .card__shot img {
-  transform: scale(1.03);
-}
-
-.card__shot {
-  margin: 0;
-  background: var(--p-surface);
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.card__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-/* Portrait screenshots (phone apps) render at true size, never upscaled. */
-.card__shot--contain img {
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
-  object-fit: contain;
-}
-
 .card__panel-lang {
   font-family: var(--font-mono);
   font-size: 1.1rem;
   font-weight: 550;
   color: var(--p-muted);
-}
-
-.card__body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: var(--s-5);
-  min-width: 0;
-}
-
-.card__category {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--p-muted);
-}
-
-.card__badge {
-  font-size: 0.75rem;
-  font-weight: 650;
-  border: 1px solid var(--p-accent);
-  border-radius: 999px;
-  padding: 2px var(--s-3);
-  margin-left: var(--s-2);
-  color: var(--p-accent);
-}
-
-.card__title {
-  margin-bottom: var(--s-2);
-  overflow-wrap: break-word;
-}
-
-.card__desc {
-  color: var(--p-muted);
-  overflow-wrap: break-word;
-  margin: 0;
-}
-
-.card--row {
-  flex-direction: row;
-  align-items: stretch;
-}
-
-.card--row .card__body {
-  padding: var(--s-4) var(--s-5);
-}
-
-.card--row .card__shot {
-  flex: 0 0 132px;
-  aspect-ratio: auto;
-  align-self: stretch;
-}
-
-@media (min-width: 641px) {
-  .card--row .card__shot {
-    flex-basis: 168px;
-    height: 96px;
-    align-self: center;
-    margin-left: var(--s-4);
-    border-radius: var(--radius);
-  }
 }
 
 .section-head--split {
@@ -699,14 +511,6 @@ a:hover > .frame img {
 .section-head--split > .frame {
   grid-column: 7 / span 6;
   margin-top: 0;
-}
-
-.section-head--split .frame--phone img {
-  height: 160px;
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
-  object-fit: contain;
 }
 
 .recent-list {
@@ -751,11 +555,6 @@ a:hover > .frame img {
   margin: 0 0 var(--s-3);
 }
 
-.recent-item .card__tags li {
-  background: none;
-  padding: 0;
-}
-
 .recent-item .card__links a {
   color: var(--p-accent);
 }
@@ -763,22 +562,6 @@ a:hover > .frame img {
 .index-note {
   color: var(--p-muted);
   margin: var(--s-5) 0 0;
-}
-
-.card__tags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin: 0 0 var(--s-5);
-}
-
-.card__tags li {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  background: var(--p-surface);
-  border-radius: var(--radius);
-  padding: 3px var(--s-2);
 }
 
 .card__meta {
@@ -801,13 +584,6 @@ a:hover > .frame img {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-.empty-state {
-  text-align: center;
-  padding: var(--s-8) var(--s-5);
-  border: 1px dashed var(--p-muted);
-  border-radius: var(--radius);
 }
 
 /* Form */
@@ -910,17 +686,6 @@ a:hover > .frame img {
 
 .footer__call .btn {
   margin-top: var(--s-2);
-}
-
-.footer__mail {
-  margin: var(--s-3) 0 0;
-  font-size: 1.05rem;
-  color: var(--p-inv-muted);
-}
-
-.footer__mail a {
-  color: var(--p-inv-ink);
-  text-decoration: underline;
 }
 
 .footer__end {
@@ -1047,8 +812,7 @@ a:hover > .frame img {
   }
 
   .hero__grid,
-  .split,
-  .filters {
+  .split {
     grid-template-columns: 1fr;
   }
 
@@ -1147,17 +911,17 @@ a:hover > .frame img {
 
   #projects {
     --h: 2;
+    padding-bottom: 0;
   }
 
   #projects .wrap {
     height: auto;
-    min-height: 100%;
+    min-height: 0;
     justify-content: flex-start;
   }
 
   #projects .index-note {
-    margin-top: auto;
-    transform: translateY(70px);
+    margin-top: var(--s-5);
   }
 
   #projects .section-head--split .frame--wide img {
@@ -1166,7 +930,7 @@ a:hover > .frame img {
   }
 
   #projects .recent-list {
-    gap: var(--s-3);
+    gap: var(--s-5);
   }
 
   #projects .recent-item {
@@ -1212,46 +976,8 @@ a:hover > .frame img {
     width: calc(100% - 32px);
   }
 
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-3);
-  }
-
   .split {
     gap: var(--s-4);
-  }
-
-  /* The phone index is a list on the page line, not a column of cards: the
-     text starts where every other block starts (SR-6), and a shot stacks
-     above its words instead of pushing them off the line. */
-  .project-grid .card {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    overflow: visible;
-  }
-
-  .project-grid > li + li .card {
-    border-top: 1px solid var(--neu-border);
-  }
-
-  .project-grid .card--row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .project-grid .card--row .card__shot {
-    flex: none;
-    aspect-ratio: 16 / 9;
-  }
-
-  .project-grid .card--row .card__body {
-    padding: var(--s-3) 0;
-  }
-
-  .section-head--split .frame--phone img {
-    height: 120px;
   }
 
   .section {
@@ -1260,19 +986,6 @@ a:hover > .frame img {
 
   .feature-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .card__tags {
-    display: none;
-  }
-
-  .filters__search input {
-    min-width: 0;
-    width: 100%;
-  }
-
-  .filters__search {
-    flex: 1 1 100%;
   }
 
   .footer__grid {
@@ -1288,18 +1001,6 @@ a:hover > .frame img {
 /* Short desktop and tablet (1024x768): the screen is shorter than the content
    was written for, so the wide frame and the section spacing sit tighter. */
 @media (min-width: 821px) and (max-width: 1024px) {
-  #work .feature-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  #work .frame--wide img {
-    height: 360px;
-  }
-
-  .section-head--split .frame--phone img {
-    height: 120px;
-  }
-
   #projects {
     padding-block: var(--s-7);
   }
@@ -1308,21 +1009,8 @@ a:hover > .frame img {
     margin-bottom: var(--s-4);
   }
 
-  #projects .filters {
-    margin-bottom: var(--s-2);
-  }
-
-  #projects .results-count,
   #projects .index-note {
     margin-bottom: var(--s-2);
-  }
-
-  #projects .project-grid {
-    gap: var(--s-3);
-  }
-
-  #projects .card--row .card__body {
-    padding-block: var(--s-3);
   }
 
   /* The footer's content ends 4px past the screen at this width. */
@@ -1355,51 +1043,13 @@ a:hover > .frame img {
   }
 }
 
-/* The phone frames grow into the column the split gives them, bounded by what
-   the band can hold on a short viewport (its top padding and the 48px the
-   section needs under its content). */
-@media (min-width: 641px) {
-  #mobile .frame--phone img {
-    height: min(600px, calc(100svh - 114px));
-  }
-}
-
-/* The directory frame takes more of its band so the split does not leave a
-   third of the screen empty (under the height where the source upscales). */
 @media (min-width: 1280px) {
-  #directory .frame--wide img {
-    height: 460px;
-  }
-
-  /* The directory's features go two-up so the band fills like its neighbours
-     (its items carry longer text than the generator's). */
-  #directory .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* The two gaps around #directory share one sum; splitting it evenly keeps
-     each within a quarter of the others (the bands' own padding, SR-3). 40
-     keeps the h2 clear of the ground change (flush reads 32). */
-  #directory {
-    padding-top: calc(var(--s-6) + var(--s-2));
-  }
-
   #projects {
     padding-top: var(--s-6);
   }
 }
 
-/* Phone: the wide frames end shorter so the feature bands keep their one
-   screen, and the feature grid keeps two columns. */
 @media (max-width: 640px) {
-  #work .frame--wide img {
-    max-height: 180px;
-  }
-
-  #directory .frame--wide img {
-    max-height: 150px;
-  }
-
   .feature-grid {
     margin-top: var(--s-2);
     gap: var(--s-3);
@@ -1412,14 +1062,6 @@ a:hover > .frame img {
   /* The message box takes the room the second tile has left. */
   #hire textarea {
     min-height: 232px;
-  }
-
-  /* Phone: each directory link starts on the left line rather than mid-sentence
-     beside the feature column edge. */
-  #directory .link-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .link-sep {
@@ -1473,8 +1115,6 @@ a:hover > .frame img {
     min-height: calc(var(--h, 1) * 100svh);
   }
 
-  #work,
-  #directory,
   #hire {
     --h: 2;
   }

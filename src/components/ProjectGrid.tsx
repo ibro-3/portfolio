@@ -8,6 +8,9 @@ const ICONS: Record<string, { src: string; alt: string }> = {
   "material3-github-profile": { src: "./icons/react.svg", alt: "React" },
   snarf: { src: "./icons/flutter.svg", alt: "Flutter" },
 };
+const PROFILE_SHOT_SRCSET = "./img/m3-projects-tall-720.jpg 720w, ./img/m3-projects.png 1440w";
+const PROFILE_SHOT_SIZES =
+  "(max-width: 640px) calc(100vw - 32px), (max-width: 820px) calc(100vw - 128px), 1152px";
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   const recent = projects
@@ -29,6 +32,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
             <figure className="frame frame--wide">
               <img
                 src={shot.src}
+                srcSet={PROFILE_SHOT_SRCSET}
+                sizes={PROFILE_SHOT_SIZES}
                 width={shot.width}
                 height={shot.height}
                 alt={shot.alt}
@@ -53,14 +58,16 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 <p>{project.description}</p>
               </div>
               <p className="card__links">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View Repository for ${project.title} (opens in a new tab)`}
-                >
-                  View Repository
-                </a>
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View Repository for ${project.title} (opens in a new tab)`}
+                  >
+                    View Repository
+                  </a>
+                ) : null}
                 {project.homepageUrl ? (
                   <a
                     href={project.homepageUrl}

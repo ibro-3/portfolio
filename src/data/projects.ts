@@ -28,7 +28,7 @@ export interface Project {
   stars: number;
   forks: number;
   updatedAt: string;
-  url: string;
+  url: string | null;
   homepageUrl: string | null;
   featured: boolean;
   badge?: string;

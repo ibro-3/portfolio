@@ -79,4 +79,34 @@ describe("FeaturedWork", () => {
       vi.resetModules();
     }
   });
+
+  it("renders no repository anchor for a private standalone project with url null", async () => {
+    const fixture: Project = {
+      id: "neolink",
+      title: "NeoLink",
+      description: "Private project supplied by the owner.",
+      category: "react-web",
+      tags: ["React"],
+      language: "TypeScript",
+      stars: 0,
+      forks: 0,
+      updatedAt: "2026-12-26T00:00:00Z",
+      url: null,
+      homepageUrl: null,
+      featured: false,
+    };
+    vi.resetModules();
+    vi.doMock("../data/standalone.json", () => ({ default: [fixture] }));
+    try {
+      const { FeaturedWork: Fresh } = await import("./FeaturedWork");
+      const { container } = render(<Fresh projects={[]} />);
+      expect(screen.getByRole("heading", { name: "NeoLink" })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: /NeoLink Repository/i })).not.toBeInTheDocument();
+      const anchors = [...container.querySelectorAll("#work-neolink a")];
+      expect(anchors.every((a) => a.hasAttribute("href"))).toBe(true);
+    } finally {
+      vi.doUnmock("../data/standalone.json");
+      vi.resetModules();
+    }
+  });
 });
